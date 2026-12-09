@@ -5,8 +5,8 @@ window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 
 window.NOW = [
   { k: '최근에 끝낸 일', h: '3D 디코더를 STORM으로 바꿔 비교', n: '30 fps로 길게 이어 그릴 때 DrivingForward 지도에서 생기던 분홍 번짐이 STORM 지도에서는 생기지 않았습니다.' },
-  { k: '다음 실험', h: '지나온 사진만으로 화면을 선명하게', n: '같은 낮 클립에서 조건을 하나씩 더하며 다섯 번 비교합니다. 실행 계획까지 정했고 아직 돌리지 않았습니다.' },
-  { k: '검토 중', h: '보정 모델에 semantic map 넣기', n: 'ArtiFixer가 도로, 차, 사람의 위치를 알고 그리도록 semantic map을 조건으로 주는 구조를 찾고 있습니다.' }
+  { k: '다음 실험', h: '참고 사진에 semantic map 더하기', n: '참고 사진에 SegFormer-B0와 RTMDet-Ins-tiny를 돌려 종류 9개와 물체 경계를 만들고 ArtiFixer에 함께 넣습니다. 설계를 정했고 아직 돌리지 않았습니다.' },
+  { k: '검토 중', h: '우리 데이터로 STORM 다시 학습', n: '지금 쓰는 STORM 가중치는 밤과 악천후 클립 없이 카메라 5대로 학습됐습니다. 밤 클립과 카메라 6대로 다시 학습하고 latent를 넣는 방안을 검토합니다.' }
 ];
 
 window.TRACKS = {
