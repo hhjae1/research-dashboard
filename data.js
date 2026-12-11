@@ -19,8 +19,8 @@ window.TRACKS = {
 };
 
 window.RECORDS = [
-  { d: '2026-12-11', t: 'reality', h: 'semantic map 학습 계획 정리', n: '첫 목표는 Tesla FSD v14처럼 주변 차와 사람이 빠짐없이 보이게 하는 것이고, Reality View 수준의 화질은 그다음입니다. 이를 위해 참고 사진의 semantic map을 ArtiFixer에 같이 넣는 구조와 학습 계획을 정리했습니다. GPU별 예상은 RTX PRO 6000 27~40시간·35~53달러, H100 17~21시간·50~62달러입니다.', f: '[DIGLAB][26-12-11][허재원]Semantic_ArtiFixer_Design.md' },
-  { d: '2026-12-10', t: 'reality', h: 'semantic map을 넣기 전 ArtiFixer 기준 성능 측정', n: '공개 ArtiFixer를 그대로 돌려, 보여야 할 사람과 차가 보정 화면에서 얼마나 빠지는지 셌습니다. 3D 지도에 없는 사람은 보정 후에도 복원되지 않았고, 밤 장면에서는 사람 누락률이 렌더 50 %에서 보정 후 84 %로 늘었습니다. semantic map을 넣은 모델은 이 수치와 비교합니다.', f: '[DIGLAB][26-12-11][허재원]Semantic_ArtiFixer_Design.md' },
+  { d: '2026-12-11', t: 'reality', h: 'semantic map 학습 계획 정리', n: '첫 목표는 Tesla FSD v14처럼 주변 차와 사람이 빠짐없이 보이게 하는 것이고, Reality View 수준의 화질은 그다음입니다. 이를 위해 참고 사진의 semantic map을 ArtiFixer에 같이 넣는 구조와 학습 계획을 정리했습니다. GPU별 예상은 RTX PRO 6000 27~40시간·35~53달러, H100 17~21시간·50~62달러입니다.', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
+  { d: '2026-12-10', t: 'reality', h: 'semantic map을 넣기 전 ArtiFixer 기준 성능 측정', n: '공개 ArtiFixer를 그대로 돌려, 보여야 할 사람과 차가 보정 화면에서 얼마나 빠지는지 셌습니다. 3D 지도에 없는 사람은 보정 후에도 복원되지 않았고, 밤 앞 카메라 시점에서는 사람 누락률이 렌더 50 %에서 보정 후 84 %로 늘었습니다. semantic map을 넣은 모델은 이 수치와 비교합니다.', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
   { d: '2026-12-03', t: 'reality', h: '3D 디코더 비교: DrivingForward와 STORM', n: '디코더만 바꿔 같은 조건으로 비교했습니다. STORM 지도는 가우시안이 화면을 0.87~0.98 덮어 빈자리가 적고, 30 fps 보정에서 분홍 번짐이 생기지 않았습니다.', f: '[DIGLAB][26-12-03][허재원]RealityView_DrivingForward_vs_STORM.md' },
   { d: '2026-12-02', t: 'reality', h: '주행 중 시점을 바꾸는 30 fps 화면', n: '차 뒤, 위, 옆을 이어서 도는 17.5초 영상을 만들었습니다. 빈 곳이 많은 지도를 30 fps로 길게 이어서 보정하면 분홍색이 번집니다.' },
   { d: '2026-11-30', t: 'reality', h: 'ArtiFixer로 화면 보정', n: '그 시각까지 찍힌 사진 12장만 참고해 클립 전체를 이어서 보정했습니다. 사람을 지우거나 없는 차를 만든 장면이 5건 있었습니다.' },
