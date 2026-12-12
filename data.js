@@ -6,7 +6,7 @@ window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 
 window.NOW = [
   { k: '최근에 끝낸 일', h: '실제 주행 영상의 semantic map 변환 확인', n: '낮·밤 앞 카메라 영상을 프레임마다 semantic map으로 변환해 확인함.' },
-  { k: '다음 실험', s: '승인 대기', h: '참고 사진에 semantic map 더하기', n: '학습 방식(S3 바로 학습 / S1 먼저 학습) 결정 후 진행.' },
+  { k: '다음 실험', s: '승인 대기', h: '참고 사진에 semantic map 더하기', n: '학습 방식(student 모델 S3 바로 학습 / teacher 모델 S1 먼저 학습) 결정 후 진행.' },
   { k: '검토 중', h: '우리 데이터로 STORM 다시 학습', n: '밤 클립·카메라 6대로 다시 학습하고 latent를 넣는 방안 검토.' }
 ];
 
