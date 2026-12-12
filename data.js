@@ -21,8 +21,8 @@ window.TRACKS = {
 window.RECORDS = [
   { d: '2026-12-12', t: 'reality', h: '실제 주행 영상의 semantic map 변환 확인', n: '낮·밤 20초 영상 변환 확인, 주차 차 경계 분리·밤 하늘 오분류', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
   { d: '2026-12-12', t: 'reality', h: '붙어 보이는 차를 경계 채널이 갈라 주는지 주행 영상으로 확인', n: '맞닿은 차의 94~99 %가 한 덩어리 → 경계 채널로 90~95 % 분리', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
-  { d: '2026-12-12', t: 'reality', h: '학습 준비 마무리와 판별기 교차 확인', n: '학습·평가 스크립트 준비 완료, 두 번째 판별기로 기준 수치 재확인', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
-  { d: '2026-12-11', t: 'reality', h: 'S3에서 이어 학습하는 방식 로컬 실측', n: 'S3 이어 학습 코드 작성, semantic map 쪽으로 학습 신호가 들어감을 확인', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
+  { d: '2026-12-12', t: 'reality', h: '학습 준비 마무리와 판별기 교차 확인', n: '학습·평가 스크립트 준비 완료, 두 번째 판별기로 기준 수치 재확인', f: '' },
+  { d: '2026-12-11', t: 'reality', h: 'S3에서 이어 학습하는 방식 로컬 실측', n: 'S3 이어 학습 코드 작성, semantic map 쪽으로 학습 신호가 들어감을 확인', f: '' },
   { d: '2026-12-11', t: 'reality', h: 'semantic map 학습 계획 정리', n: '참고 사진에 semantic map을 넣는 구조와 두 학습 방식 정리', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
   { d: '2026-12-10', t: 'reality', h: 'semantic map을 넣기 전 ArtiFixer 기준 성능 측정', n: '공개 ArtiFixer 기준 성능 측정, 밤 앞 카메라 사람 누락률 84 %', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
   { d: '2026-12-03', t: 'reality', h: '3D 디코더 비교: DrivingForward와 STORM', n: 'STORM 지도는 빈자리가 적어 30 fps 보정에서 분홍 번짐 없음', f: '[DIGLAB][26-12-03][허재원]RealityView_DrivingForward_vs_STORM.md' },
