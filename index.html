@@ -281,7 +281,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p><b>한계:</b> 참고 사진 어디에도 찍히지 않은 사람·차는 semantic map에도 없어 복원 못 함</p></section>
 <section id="reality-next2"><h2>다음 실험(26.12.15): semantic map을 별도 토큰으로 넣기<span class="tag">승인 대기</span></h2>
 <p>이전 설계는 semantic map을 참고 사진 토큰(V-Tokens)에 그대로 더함. teacher 모델(S1) 학습에서 효과가 보이지 않아 넣는 자리를 바꿈.</p>
-<div class="g3"><div><h3>V-Tokens 오염</h3><p>더한 값이 참고 사진 토큰 자체를 바꿈. Cross-Attention이 참고 사진에서 볼 자리를 찾는 Key와 가져오는 Value에 모두 semantic map이 섞임.</p></div><div><h3>넣어도 결과가 같음</h3><p>검증에서 semantic map을 넣을 때와 뺄 때 차이가 거의 없음.</p></div><div><h3>많이 더할수록 나빠짐</h3><p>어댑터 학습률을 올려 V-Tokens에 더하는 양이 커지자 검증 결과가 오히려 나빠짐.</p></div></div>
+<p><b>문제 = V-Tokens 오염:</b> 더한 값이 참고 사진 토큰 자체를 바꿈. Cross-Attention이 참고 사진에서 볼 자리를 찾는 Key와 가져오는 Value에 모두 semantic map이 섞임.</p>
 <p>→ semantic map을 T-Tokens·V-Tokens와 나란히 별도 토큰(S-Tokens)으로 Cross-Attention에 넣음.</p>
 <figure><img src="media/rv_sem_design_v2.png" alt="ArtiFixer 논문 Figure 3에 새 semantic map 입력을 더한 구조도. Reference Views에서 Semantic Map을 만들고 S-Tokens와 PRoPE를 거쳐, V-Tokens·T-Tokens와 같은 줄로 Cross-Attention에 들어간다" loading="lazy"><figcaption>ArtiFixer 구조(논문 Figure 3)에 새로 넣는 부분을 분홍 테두리로 표시, 초록 테두리 = 원래 Cross-Attention 입력 (클릭해 확대)</figcaption></figure>
 <div class="g3 cards"><div><small>①</small><h3>별도 토큰</h3><p>참고 사진·글 토큰은 그대로 두고 Cross-Attention 출력만 더함</p></div><div><small>②</small><h3>Key는 참고 사진에서 시작</h3><p>라벨 지도는 무늬가 없어 혼자서는 참고 사진의 어느 자리인지 찾기 어려움 → 참고 사진 Key에 semantic을 더함</p></div><div><small>③</small><h3>0에서 시작</h3><p>semantic 쪽 가중치를 0으로 두어 학습 시작 때는 원래 모델과 같음</p></div></div>
