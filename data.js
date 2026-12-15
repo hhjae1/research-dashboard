@@ -19,7 +19,7 @@ window.TRACKS = {
 };
 
 window.RECORDS = [
-  { d: '2026-12-15', t: 'reality', h: 'semantic map을 별도 토큰으로 넣는 구조로 변경', n: '참고 사진 토큰에 직접 더하면 Key까지 바뀌는 문제 → T·V-Tokens와 나란히 별도 토큰으로', f: '' },
+  { d: '2026-12-15', t: 'reality', h: 'semantic map을 별도 토큰으로 넣는 구조로 변경', n: 'V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로', f: '' },
   { d: '2026-12-14', t: 'reality', h: 'semantic map teacher 모델(S1) 학습과 중단', n: '교수님 확인 후 12.13 시작, semantic map을 넣어도 검증 결과가 같아 12.14 중단', f: '' },
   { d: '2026-12-12', t: 'reality', h: '실제 주행 영상의 semantic map 변환 확인', n: '낮·밤 20초 영상 변환 확인, 주차 차 경계 분리·밤 하늘 오분류', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
   { d: '2026-12-12', t: 'reality', h: '붙어 보이는 차를 경계 채널이 갈라 주는지 주행 영상으로 확인', n: '맞닿은 차의 94~99 %가 한 덩어리 → 경계 채널로 90~95 % 분리', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
