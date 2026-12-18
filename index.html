@@ -289,15 +289,15 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <ol class="steps"><li>로컬 확인: 학습 전 출력이 원래 모델과 같은지, 모델 내부가 참고 사진의 종류를 이미 아는지(탐침)</li><li>교수님 확인</li><li>아래 새 학습 데이터로 공개 teacher 모델(S1)에서 학습</li></ol></section>
 <section id="reality-data"><h2>학습 데이터(26.12.19): ArtiFixer 방식에 맞춰 다시 구성<span class="tag">승인 대기</span></h2>
 <p>기존 학습 데이터 구성에 문제가 있어 보여, ArtiFixer가 학습 데이터를 만드는 방식을 공개 코드로 확인하고 Alpamayo 주행 데이터로 최대한 같게 다시 설계함.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>ArtiFixer (DL3DV)</th><th>다시 설계한 구성 (Alpamayo 데이터)</th></tr></thead><tbody>
-<tr><th>촬영</th><td>카메라 1대로 찍은 정지 장면</td><td>차량 카메라 5대의 주행 영상 (망원 제외)</td></tr>
-<tr><th>정답</th><td>장면의 연속 81장</td><td>카메라 5대 중 하나의 연속 81장</td></tr>
-<tr><th>3D 맵</th><td>사진 2~12장만으로 만들어, 정답 대부분이 맵에 쓴 사진과 떨어져 있음</td><td>장마다 STORM 맵. 정답 카메라는 정답 위치에서 1~4 m 떨어져 찍은 사진만 사용</td></tr>
-<tr><th>고칠 화면</th><td>맵을 정답 자리에서 렌더</td><td>같음</td></tr>
-<tr><th>참고 사진</th><td>맵에 쓴 사진 중 1~12장</td><td>맵에 쓴 사진 중 12장 (앞 4 · 왼 2 · 오 2 · 왼뒤 2 · 오뒤 2)</td></tr>
+<p>ArtiFixer는 사진으로 만든 3D 맵을 렌더한 화면(흐리거나 빈 곳이 있음)을 실제 사진처럼 고치는 모델임. 학습에는 고칠 화면·정답 사진·참고 사진이 한 묶음으로 필요함. 정답 사진이 3D 맵에 들어가면 고칠 것이 없는 화면이 나오므로, 정답 근처에서 찍은 사진 없이 맵을 만드는 것이 핵심임.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>재료</th><th>뜻</th><th>ArtiFixer 원래 방식</th><th>다시 설계한 구성</th></tr></thead><tbody>
+<tr><th>원본 영상</th><td>학습 묶음을 만드는 재료</td><td>카메라 1대를 들고 움직이며 찍은 영상 (DL3DV 데이터)</td><td>차에 달린 카메라 5대로 찍은 주행 영상 (Alpamayo 데이터)</td></tr>
+<tr><th>정답</th><td>모델이 맞혀야 하는 실제 사진</td><td>영상의 연속 81장</td><td>카메라 5대 중 한 대의 연속 81장</td></tr>
+<tr><th>3D 맵</th><td>사진 여러 장으로 만든 주변의 3D 모형</td><td>영상에서 2~12장만 골라 만듦. 정답 대부분은 고른 사진과 떨어진 곳에서 찍힘</td><td>정답 한 장마다 그 시각 근처 사진으로 만듦(STORM). 정답을 찍은 카메라의 사진은 정답 위치에서 1~4 m 떨어져 찍은 것만 넣음</td></tr>
+<tr><th>고칠 화면</th><td>모델에 넣는 입력. 3D 맵을 정답 사진과 같은 자리에서 본 화면</td><td>맵에 정답 근처 사진이 없어 흐리거나 빈 곳이 생김</td><td>같음</td></tr>
+<tr><th>참고 사진</th><td>고칠 때 함께 보는 실제 사진</td><td>3D 맵을 만든 사진 중 1~12장</td><td>3D 맵을 만든 사진 중 12장 (앞 4 · 왼 2 · 오 2 · 왼뒤 2 · 오뒤 2)</td></tr>
 </tbody></table></div>
-<p>주행 데이터라서 달라지는 점: 카메라가 여러 대라 참고 사진은 카메라마다 장수를 정해 고르고, 3D 맵은 실제 사용과 같은 STORM으로 만듦.</p>
-<p>학습은 공개 teacher 모델(S1)에서 시작함. semantic map 없이 같은 데이터로 학습하는 비교는 ablation으로 따로 진행함.</p></section>
+<p>달라지는 점: ArtiFixer의 카메라는 움직이며 여러 방향을 찍지만 차 카메라는 각자 한 방향만 봄 → 5대 사진을 함께 써서 3D 맵을 만들고, 참고 사진은 카메라마다 장수를 정해 고름. 3D 맵은 실제 사용 때와 같은 STORM으로 만듦.</p></section>
 <section id="reality-log"><h2>Reality View 기록</h2><div data-rec="reality"><!--pre:rec-reality--><div class="rec"><time datetime="2026-12-19">26.12.19</time><div class="b"><h3>teacher 학습 데이터 구성 다시 설계</h3><p>기존 학습 데이터 구성에 문제가 있어 보여, ArtiFixer 학습 데이터와 최대한 비슷하게 Alpamayo 데이터로 다시 설계</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-15">26.12.15</time><div class="b"><h3>semantic map을 별도 토큰으로 넣는 구조로 변경</h3><p>V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-14">26.12.14</time><div class="b"><h3>semantic map teacher 모델(S1) 학습과 중단</h3><p>교수님 확인 후 12.13 시작, semantic map을 넣어도 검증 결과가 같아 12.14 중단</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-12">26.12.12</time><div class="b"><h3>실제 주행 영상의 semantic map 변환 확인</h3><p>낮·밤 20초 영상 변환 확인, 주차 차 경계 분리·밤 하늘 오분류</p></div><div class="t"><span>Reality View</span><a href="https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/%5BDIGLAB%5D%5B26-12-10%5D%5B%ED%97%88%EC%9E%AC%EC%9B%90%5DSemantic_ArtiFixer_Design.md" target="_blank" rel="noopener">보고서</a></div></div><div class="rec"><time datetime="2026-12-12">26.12.12</time><div class="b"><h3>붙어 보이는 차를 경계 채널이 갈라 주는지 주행 영상으로 확인</h3><p>맞닿은 차의 94~99&nbsp;%가 한 덩어리 → 경계 채널로 90~95&nbsp;% 분리</p></div><div class="t"><span>Reality View</span><a href="https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/%5BDIGLAB%5D%5B26-12-10%5D%5B%ED%97%88%EC%9E%AC%EC%9B%90%5DSemantic_ArtiFixer_Design.md" target="_blank" rel="noopener">보고서</a></div></div><a class="more" href="#log/reality">Reality View 기록 전체 15건 보기&nbsp;→</a><!--/pre:rec-reality--></div></section>
 </div></main>
 
