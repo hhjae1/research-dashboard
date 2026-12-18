@@ -5,7 +5,7 @@ window.UPDATED = '2026-12-19';
 window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 
 window.NOW = [
-  { k: '최근에 끝낸 일', h: 'teacher 학습 데이터 구성 다시 설계', n: '정답 사진이 맵과 참고 사진에 섞이지 않도록 만드는 규칙을 다시 정함.' },
+  { k: '최근에 끝낸 일', h: 'teacher 학습 데이터 구성 다시 설계', n: 'ArtiFixer 학습 데이터 구성과 최대한 비슷하게 Alpamayo 데이터로 다시 설계함.' },
   { k: '다음 실험', s: '승인 대기', h: 'semantic map을 별도 토큰으로 넣어 다시 학습', n: '새 데이터로 로컬 확인 후 교수님 확인을 받아 공개 teacher 모델(S1)에서 다시 학습.' },
   { k: '검토 중', h: '우리 데이터로 STORM 다시 학습', n: '밤 클립·카메라 6대로 다시 학습하고 latent를 넣는 방안 검토.' }
 ];
@@ -19,7 +19,7 @@ window.TRACKS = {
 };
 
 window.RECORDS = [
-  { d: '2026-12-19', t: 'reality', h: 'teacher 학습 데이터 구성 다시 설계', n: '정답 사진이 맵·참고 사진에 섞이던 문제 → 장마다 정답 근처 사진을 빼고 맵을 만드는 규칙으로 변경, 빼는 거리별 렌더를 로컬에서 측정', f: '' },
+  { d: '2026-12-19', t: 'reality', h: 'teacher 학습 데이터 구성 다시 설계', n: '기존 학습 데이터 구성에 문제가 있어 보여, ArtiFixer 학습 데이터와 최대한 비슷하게 Alpamayo 데이터로 다시 설계', f: '' },
   { d: '2026-12-15', t: 'reality', h: 'semantic map을 별도 토큰으로 넣는 구조로 변경', n: 'V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로', f: '' },
   { d: '2026-12-14', t: 'reality', h: 'semantic map teacher 모델(S1) 학습과 중단', n: '교수님 확인 후 12.13 시작, semantic map을 넣어도 검증 결과가 같아 12.14 중단', f: '' },
   { d: '2026-12-12', t: 'reality', h: '실제 주행 영상의 semantic map 변환 확인', n: '낮·밤 20초 영상 변환 확인, 주차 차 경계 분리·밤 하늘 오분류', f: '[DIGLAB][26-12-10][허재원]Semantic_ArtiFixer_Design.md' },
