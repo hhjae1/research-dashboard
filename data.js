@@ -19,7 +19,7 @@ window.TRACKS = {
 };
 
 window.RECORDS = [
-  { d: '2026-12-20', t: 'reality', h: 'STORM 다시 학습 준비: 라이다 입력과 물체 속도 학습', n: '보정 모델 학습은 보류하고 3D 맵부터 고치기로 함. 라이다만, 속도만, 둘 다, 둘 다에 라이다 줄이기를 더한 네 가지 학습 코드와 평가 클립 24개를 준비함', f: '' },
+  { d: '2026-12-20', t: 'reality', h: 'STORM 라이다 입력과 물체 속도 학습', n: 'ArtiFixer로 보정하기 전 3D 맵을 먼저 정확하게 만들어 고칠 부분을 줄임.', f: '' },
   { d: '2026-12-19', t: 'reality', h: 'teacher 학습 데이터 구성 다시 설계', n: 'Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계', f: '' },
   { d: '2026-12-15', t: 'reality', h: 'semantic map을 별도 토큰으로 넣는 구조로 변경', n: 'V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로', f: '' },
   { d: '2026-12-14', t: 'reality', h: 'semantic map teacher 모델(S1) 학습과 중단', n: '교수님 확인 후 12.13 시작, semantic map을 넣어도 검증 결과가 같아 12.14 중단', f: '' },
