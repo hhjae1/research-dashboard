@@ -279,7 +279,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p>교수님 확인 후 teacher 모델(S1)로 학습함(26.12.13~14). semantic map 효과가 보이지 않아 중단하고 아래 새 설계로 바꿈. <a href="https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/%5BDIGLAB%5D%5B26-12-10%5D%5B%ED%97%88%EC%9E%AC%EC%9B%90%5DSemantic_ArtiFixer_Design.md" target="_blank" rel="noopener">설계 보고서 →</a></p>
 <p><b>밤:</b> 지금 SegFormer-B0는 낮 주행 사진(Cityscapes)만 학습한 모델이라 밤 하늘을 잘못 칠함. 밤까지 되는 모델은 무겁거나 밤 전용 → 밤 데이터로 미세조정하거나 낮 장면으로 먼저 확인.</p>
 <p><b>한계:</b> 참고 사진 어디에도 찍히지 않은 사람·차는 semantic map에도 없어 복원 못 함</p></section>
-<section id="reality-next2"><h2>다음 실험(26.12.15): semantic map을 별도 토큰으로 넣기<span class="tag">승인 대기</span></h2>
+<section id="reality-next2"><h2>다음 실험(26.12.15): semantic map을 별도 토큰으로 넣기<span class="tag">보류</span></h2>
 <p>이전 설계는 semantic map을 참고 사진 토큰(V-Tokens)에 그대로 더함. teacher 모델(S1) 학습에서 효과가 보이지 않아 넣는 자리를 바꿈.</p>
 <p><b>문제 = V-Tokens 오염:</b> 더한 값이 참고 사진 토큰 자체를 바꿈. Cross-Attention이 참고 사진에서 볼 자리를 찾는 Key와 가져오는 Value에 모두 semantic map이 섞임.</p>
 <p>→ semantic map을 T-Tokens·V-Tokens와 나란히 별도 토큰(S-Tokens)으로 Cross-Attention에 넣음.</p>
@@ -287,7 +287,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <div class="g3 cards"><div><small>①</small><h3>별도 토큰</h3><p>참고 사진·글 토큰은 그대로 두고 Cross-Attention 출력만 더함</p></div><div><small>②</small><h3>찾기는 사진으로, 라벨은 semantic map에서</h3><p>semantic map에서는 빨간 차·흰 차가 똑같이 '차'로 칠해져 구분이 안 됨 → 렌더의 이 차가 참고 사진의 어느 차인지는 사진의 색·모양으로 찾고, 그 차의 종류·경계는 semantic map에서 읽음</p></div><div><small>③</small><h3>0에서 시작</h3><p>semantic 쪽 가중치를 0으로 두어 학습 시작 때는 원래 모델과 같음</p></div></div>
 <p>렌더 화면 쪽 입력(Camera Rays·Opacity)에는 이번에 넣지 않음. 한 번에 하나만 바꿔 효과를 가림.</p>
 <ol class="steps"><li>로컬 확인: 학습 전 출력이 원래 모델과 같은지, 모델 내부가 참고 사진의 종류를 이미 아는지(탐침)</li><li>교수님 확인</li><li>아래 새 학습 데이터로 공개 teacher 모델(S1)에서 학습</li></ol></section>
-<section id="reality-data"><h2>학습 데이터(26.12.19): ArtiFixer 방식에 맞춰 다시 구성<span class="tag">승인 대기</span></h2>
+<section id="reality-data"><h2>학습 데이터(26.12.19): ArtiFixer 방식에 맞춰 다시 구성<span class="tag">보류</span></h2>
 <p>ArtiFixer가 학습 데이터를 만드는 방식을 공개 코드로 확인하고, Alpamayo 데이터를 그 방식에 맞춰 다시 설계함.</p>
 <p>ArtiFixer는 사진으로 만든 3D 맵을 렌더한 화면(흐리거나 빈 곳이 있음)을 실제 사진처럼 고치는 모델임. 학습에는 고칠 화면·정답 사진·참고 사진이 한 묶음으로 필요함. 정답 사진이 3D 맵에 들어가면 고칠 것이 없는 화면이 나오므로, 정답 근처에서 찍은 사진 없이 맵을 만드는 것이 핵심임.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>재료</th><th>뜻</th><th>ArtiFixer 원래 방식</th><th>다시 설계한 구성</th></tr></thead><tbody>
@@ -298,7 +298,19 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <tr><th>참고 사진</th><td>고칠 때 함께 보는 실제 사진</td><td>3D 맵을 만든 사진 중 1~12장</td><td>3D 맵을 만든 사진 중 12장 (앞 4 · 왼 2 · 오 2 · 왼뒤 2 · 오뒤 2)</td></tr>
 </tbody></table></div>
 <p>ArtiFixer 방식과 달라지는 점:</p>
-<ul class="pts"><li>ArtiFixer의 카메라는 움직이며 여러 방향을 찍지만, 차 카메라는 각자 한 방향만 봄. 그래서 5대 사진을 함께 써서 3D 맵을 만들고, 참고 사진은 카메라마다 장수를 정해 고름</li><li>3D 맵은 실제 사용 때와 같은 STORM으로 만듦</li></ul></section>
+<ul class="pts"><li>ArtiFixer의 카메라는 움직이며 여러 방향을 찍지만, 차 카메라는 각자 한 방향만 봄. 그래서 5대 사진을 함께 써서 3D 맵을 만들고, 참고 사진은 카메라마다 장수를 정해 고름</li><li>3D 맵은 실제 사용 때와 같은 STORM으로 만듦</li></ul>
+<p class="sub s">보정 모델 학습은 보류함. 3D 맵(STORM)을 먼저 고치고, 지금의 보정 모델을 그대로 적용해 본 뒤 다시 학습할지 정함.</p></section>
+<section id="reality-storm2"><h2>지금 하는 일(26.12.20): STORM에 라이다 입력과 속도 정답 넣기<span class="tag">준비 중</span></h2>
+<p>보정 모델이 고칠 부분을 줄이려면 3D 맵이 먼저 정확해야 함. 지금 STORM은 사진만 보고 거리를 추정해서 움직이는 차를 실제보다 멀게 놓고, 물체의 속도를 거의 0으로 냄. 그래서 추격 화면에서 움직이는 차가 번지거나 엉뚱한 자리에 보임.</p>
+<p>STORM은 학습할 때 라이다를 정답으로만 썼고, 주행 중에는 사진만 봄. 이번에는 라이다를 입력으로도 넣고, 3D 상자에서 구한 물체 속도를 정답으로 가르침.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>넣는 것</th><th>방법</th><th>주행 중 필요한 것</th><th>풀려는 문제</th></tr></thead><tbody>
+<tr><th>라이다 입력</th><td data-l="방법">사진마다 라이다 깊이와 유효 표시 2채널을 더함. 새 가중치는 0에서 시작해 학습 전 출력이 기존 모델과 같음</td><td data-l="주행 중 필요한 것">라이다</td><td data-l="풀려는 문제">깊이</td></tr>
+<tr><th>속도 정답</th><td data-l="방법">움직이는 3D 상자 안의 점은 상자 속도를 따르도록, 배경은 0이 되도록 학습</td><td data-l="주행 중 필요한 것">없음 (상자는 학습 때만 씀)</td><td data-l="풀려는 문제">움직임</td></tr>
+</tbody></table></div>
+<p>깊이 문제와 움직임 문제를 나눠 보려고 네 가지를 같은 조건으로 학습함.</p>
+<div class="g4 cards"><div><small>①</small><h3>라이다 입력만</h3><p>깊이만 고쳤을 때</p></div><div><small>②</small><h3>속도 정답만</h3><p>움직임만 고쳤을 때</p></div><div><small>③</small><h3>둘 다</h3><p>함께 넣었을 때</p></div><div><small>④</small><h3>둘 다 + 라이다 솎기</h3><p>라이다 점을 일부만 주거나 끄고 학습. 라이다가 성길 때도 견디는지 확인</p></div></div>
+<ul class="pts"><li>시작점은 지금 쓰는 STORM(카메라 5대를 좌우로 나눈 10장 입력). 설정은 그대로 두고 위 항목만 바꿈</li><li>입력 라이다와 깊이 정답이 같은 회전이면 입력 쪽을 지움. 정답을 보고 푸는 일을 막기 위함</li><li>평가는 학습에 쓰지 않은 클립 24개로 고정함. 보정 모델 없이 STORM 렌더끼리 비교함</li></ul>
+<ol class="steps"><li>네 가지 STORM 학습과 비교</li><li>지금의 보정 모델(ArtiFixer)을 그대로 적용</li><li>그 결과로 보정 모델을 다시 학습할지 결정</li></ol></section>
 <section id="reality-log"><h2>Reality View 기록</h2><div data-rec="reality"><!--pre:rec-reality--><div class="rec"><time datetime="2026-12-19">26.12.19</time><div class="b"><h3>teacher 학습 데이터 구성 다시 설계</h3><p>Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-15">26.12.15</time><div class="b"><h3>semantic map을 별도 토큰으로 넣는 구조로 변경</h3><p>V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-14">26.12.14</time><div class="b"><h3>semantic map teacher 모델(S1) 학습과 중단</h3><p>교수님 확인 후 12.13 시작, semantic map을 넣어도 검증 결과가 같아 12.14 중단</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-12">26.12.12</time><div class="b"><h3>실제 주행 영상의 semantic map 변환 확인</h3><p>낮·밤 20초 영상 변환 확인, 주차 차 경계 분리·밤 하늘 오분류</p></div><div class="t"><span>Reality View</span><a href="https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/%5BDIGLAB%5D%5B26-12-10%5D%5B%ED%97%88%EC%9E%AC%EC%9B%90%5DSemantic_ArtiFixer_Design.md" target="_blank" rel="noopener">보고서</a></div></div><div class="rec"><time datetime="2026-12-12">26.12.12</time><div class="b"><h3>붙어 보이는 차를 경계 채널이 갈라 주는지 주행 영상으로 확인</h3><p>맞닿은 차의 94~99&nbsp;%가 한 덩어리 → 경계 채널로 90~95&nbsp;% 분리</p></div><div class="t"><span>Reality View</span><a href="https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/%5BDIGLAB%5D%5B26-12-10%5D%5B%ED%97%88%EC%9E%AC%EC%9B%90%5DSemantic_ArtiFixer_Design.md" target="_blank" rel="noopener">보고서</a></div></div><a class="more" href="#log/reality">Reality View 기록 전체 15건 보기&nbsp;→</a><!--/pre:rec-reality--></div></section>
 </div></main>
 
