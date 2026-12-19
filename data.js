@@ -1,13 +1,13 @@
 // 대시보드 기록. 새 작업이 생기면 RECORDS 맨 위에 한 줄 더하고 UPDATED·NOW 를 고친다.
 // NOW 의 s 는 카드 라벨 옆 상태 배지(예: 계획됨)
 // d 날짜 / t 주제(reality·alpamayo·safety·control·drone) / h 제목 / n 한두 문장 결과 / f GitHub 보고서 파일 이름(없으면 생략)
-window.UPDATED = '2026-12-19';
+window.UPDATED = '2026-12-20';
 window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 
 window.NOW = [
   { k: '최근에 끝낸 일', h: 'teacher 학습 데이터 구성 다시 설계', n: 'Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계함.' },
-  { k: '다음 실험', s: '승인 대기', h: 'semantic map을 별도 토큰으로 넣어 다시 학습', n: '새 데이터로 로컬 확인 후 교수님 확인을 받아 공개 teacher 모델(S1)에서 다시 학습.' },
-  { k: '검토 중', h: '우리 데이터로 STORM 다시 학습', n: '밤 클립·카메라 6대로 다시 학습하고 latent를 넣는 방안 검토.' }
+  { k: '지금 하는 일', s: '준비 중', h: 'STORM에 라이다 입력과 속도 정답을 넣어 다시 학습', n: '라이다만, 속도만, 둘 다, 둘 다에 라이다 솎기를 더한 네 가지를 같은 조건으로 학습해 깊이 문제와 움직임 문제를 나눠 봅니다. 보정 모델 없이 STORM 렌더끼리 비교합니다.' },
+  { k: '다음 실험', s: '보류', h: 'semantic map을 별도 토큰으로 넣어 다시 학습', n: 'STORM을 먼저 고치고, 기존 보정 모델을 그대로 적용해 본 뒤 다시 학습할지 정합니다.' }
 ];
 
 window.TRACKS = {
