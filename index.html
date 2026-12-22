@@ -193,6 +193,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .band .cmp button[aria-pressed=true]{background:#fff;color:#0a4fb0;border-color:#fff}
 .band .cmp .ctl input[type=range]{accent-color:#fff}
 .band .cmp>p{display:none}
+@media(min-width:641px){.band .cmp .stage{aspect-ratio:8/3}}
 .cmp:is(.all,.duo){max-width:none}
 .cmp.duo .stage{background:var(--bg)}
 .cmp:is(.all,.duo) .stage{cursor:default;touch-action:auto}
@@ -215,7 +216,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <main data-view="home">
 <div class="band"><div class="w">
 <div class="head"><div><span class="aff">DIGLAB</span><h1>허재원 연구 현황</h1></div><p>자율주행 모델 Alpamayo를 시뮬레이터에서 시험하고, 그 모델이 본 장면을 차 밖 시점 화면으로 다시 생성하는 연구.</p></div>
-<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|보정 전|보정 후" data-l="2" data-r="3"><p data-v="rv_af_static" data-h="정적 도로"></p><p data-v="rv_af_cross" data-h="교차로"></p></div>
+<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|보정 전|보정 후" data-l="2" data-r="3" data-pip="653,12,291,112"><p data-v="rv_af_static" data-h="정적 도로"></p><p data-v="rv_af_cross" data-h="교차로"></p></div>
 <p class="note">보정 전 = 개선한 STORM이 만든 3D 맵을 그대로 렌더한 화면, 보정 후 = ArtiFixer가 빈 곳을 채운 화면. 흰 차는 합성한 3D 모델, 작은 화면은 같은 시각의 실제 앞 카메라.</p>
 </div></div>
 <div class="w">
@@ -234,7 +235,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 
 <main data-view="reality" hidden>
 <div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p>차에 달린 카메라 영상과 라이다 깊이로 차 밖에서 본 화면을 생성함. 가운데 선을 끌어 비교.</p></div>
-<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|보정 전|보정 후" data-l="2" data-r="3"><p data-v="rv_af_static" data-h="정적 도로"></p><p data-v="rv_af_cross" data-h="교차로"></p></div>
+<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|보정 전|보정 후" data-l="2" data-r="3" data-pip="653,12,291,112"><p data-v="rv_af_static" data-h="정적 도로"></p><p data-v="rv_af_cross" data-h="교차로"></p></div>
 <p class="note">보정 전 = 개선한 STORM이 만든 3D 맵을 그대로 렌더한 화면, 보정 후 = ArtiFixer가 빈 곳을 채운 화면. 흰 차는 합성한 3D 모델, 작은 화면은 같은 시각의 실제 앞 카메라.</p></div></div>
 <div class="w">
 <div class="toc" role="navigation" aria-label="Reality View 목차"><a href="#reality/arch">구조</a><a href="#reality/probe">latent 3D 검증</a><a href="#reality/pipe">파이프라인</a><a href="#reality/storm">STORM 비교</a><a href="#reality/latent">latent 효과</a><a href="#reality/limits">한계와 다음 실험</a><a href="#reality/storm2">STORM 4조건</a><a href="#reality/af-fixed">ArtiFixer 고정</a><a href="#reality/retrain">재학습 여부</a><a href="#reality/orv">목표 화면</a><a href="#reality/log">기록</a></div>
@@ -590,7 +591,7 @@ size.observe(stage);
 
 // 본문의 끌어서 비교. 두 줄 격자 영상에서 고른 두 칸만 그린다 (data-z 칸 크기, data-c 칸 이름)
 $$('.cmp').forEach(p=>{
-  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),all=p.classList.contains('all'),duo=p.classList.contains('duo'),flat=all||duo;
+  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),all=p.classList.contains('all'),duo=p.classList.contains('duo'),flat=all||duo,pip=p.dataset.pip?.split(',').map(Number);
   const end=k=>`<span>${C[p.dataset[k]]}</span>`;
   p.style.setProperty('--r',duo?(2*cw+8)/ch:cw/ch);
   const two=a=>`<div class="ends">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
@@ -601,8 +602,11 @@ $$('.cmp').forEach(p=>{
   const draw=()=>{const W=c.width,H=c.height,s=v.readyState>1?v:im,sw=s===v?v.videoWidth:im.naturalWidth,sh=s===v?v.videoHeight:im.naturalHeight;if(!W||!sw)return;
     if(all){x.drawImage(s,0,0,W,H);return}
     if(duo){const z=sw/1920,w=W*cw/(2*cw+8);x.clearRect(0,0,W,H);[cell('l'),cell('r')].forEach((n,i)=>x.drawImage(s,n%2?sw-cw*z:0,n>1?sh-ch*z:0,cw*z,ch*z,i?W-w:0,0,w,H));return}
-    const m=Math.round(at*W),q=sw/1920,part=(n,a,b)=>{if(b>a)x.drawImage(s,(n%2?sw-cw*q:0)+cw*q*a/W,n>1?sh-ch*q:0,cw*q*(b-a)/W,ch*q,a,0,b-a,H)};
-    part(cell('l'),0,m);part(cell('r'),m,W)};
+    const m=Math.round(at*W),q=sw/1920,ph=Math.min(ch,cw*H/W),low=pip&&ph<ch-1?pip[1]+pip[3]:0,left=n=>n%2?sw-cw*q:0,top=n=>n>1?sh-ch*q:0;
+    const part=(n,a,b)=>{if(b>a)x.drawImage(s,left(n)+cw*q*a/W,top(n)+low*q,cw*q*(b-a)/W,ph*q,a,0,b-a,H)};
+    part(cell('l'),0,m);part(cell('r'),m,W);
+    // 납작하게 자를 때는 위쪽과 함께 잘리는 작은 화면을 다시 얹는다
+    if(low){const n=cell('r'),z=W/cw,[a,b,w,h]=pip;x.drawImage(s,left(n)+a*q,top(n)+b*q,w*q,h*q,a*z,b*z,w*z,h*z)}};
   const tick=()=>{draw();if(v.duration&&document.activeElement!==sk)sk.value=v.currentTime/v.duration*1000;id=v.paused?0:requestAnimationFrame(tick)};
   const run=()=>{if(on&&seen)v.play().catch(()=>{});else v.pause()};
   const cut=n=>{at=Math.min(1,Math.max(0,n));gr.style.left=at*100+'%';gr.setAttribute('aria-valuenow',Math.round(at*100));draw()};
