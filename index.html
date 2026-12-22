@@ -239,7 +239,8 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <main data-view="reality" hidden>
 <div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p><b>목표 화면.</b> 차에 달린 센서로 이런 차 밖 시점 화면을 실시간으로 만드는 것이 목표.</p></div>
 <video id="goal" src="media/rv_orv_demo.mp4" poster="media/rv_orv_demo.jpg" controls muted loop playsinline preload="metadata" aria-label="목표로 삼은 추격 화면"></video>
-<p class="note">우리 모델의 결과가 아니라, 공개된 Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV)에 적용해 미리 만든 영상. 카메라 6대·라이다·정답 상자를 씀. 청록색 선은 Alpamayo가 계획한 경로.</p></div></div>
+<p class="note"><b>단, 아직 실시간이 아님.</b> 19.8초 영상을 만드는 데 744초 걸림(약 38배, RTX 5070 Ti). 3D 맵을 만들고 렌더하는 데만 391초라, 마지막 보정을 빼도 실시간보다 약 20배 느림.<br><b>맵도 카메라만으로 만든 것이 아님.</b> 라이다 점을 계속 쌓고, 정답 상자로 움직이는 차를 나눠 만듦.</p>
+<p class="note" style="opacity:.85">우리 모델의 결과가 아니라 공개된 Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV)에 적용한 영상. 청록색 선은 Alpamayo가 계획한 경로.</p></div></div>
 <div class="w">
 <div class="toc" role="navigation" aria-label="Reality View 목차"><a href="#reality/arch">구조</a><a href="#reality/probe">latent 3D 검증</a><a href="#reality/pipe">파이프라인</a><a href="#reality/storm">STORM 비교</a><a href="#reality/latent">latent 효과</a><a href="#reality/limits">한계와 다음 실험</a><a href="#reality/storm2">STORM 4조건</a><a href="#reality/af-fixed">ArtiFixer 고정</a><a href="#reality/retrain">재학습 여부</a><a href="#reality/log">기록</a></div>
 <section id="reality-arch"><h2>Tesla Reality View 같은 화면을 공개 모델로 재현</h2>
