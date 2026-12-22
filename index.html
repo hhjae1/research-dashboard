@@ -192,6 +192,13 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .cmp select{padding-right:26px;max-width:50%}
 .cmp button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cmp .ctl input[type=range]{flex:1 1 140px;accent-color:var(--blue)}
+.cmp.all{max-width:none}
+.cmp.all .stage{cursor:default;touch-action:auto}
+.cmp.all .grip{display:none}
+.cmp.all .ends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp.all .ends>:last-child{text-align:left}
+.cmp.all .ends:first-child{margin:0 0 6px}
+.cmp.all .ends:not(:first-child){margin-top:6px}
 .cmp>p{margin-top:10px;font-size:15px}
 </style>
 </head>
@@ -324,8 +331,8 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <tr><th>움직이는 차 PSNR (dB) ↑</th><td>18.67</td><td>18.50</td><td>19.03</td><td>18.89</td></tr>
 </tbody></table></div>
 <p>라이다는 깊이 오차를, 속도 학습은 움직임 오차를 줄임. 차 위치 오차를 가장 많이 줄이려면 둘 다 필요함. 화질은 거의 그대로임(둘 다 적용 시 전체 PSNR −0.07 dB).</p>
-<p class="sub s">가운데 선을 끌어 두 조건을 비교. 장면과 조건은 아래에서 고름. 작은 화면은 같은 시각의 실제 앞 카메라.</p>
-<div class="cmp" data-z="956x358" data-c="기존 STORM|라이다 깊이|속도 학습|라이다 깊이 + 속도 학습" data-l="0" data-r="3"><p data-v="rv_storm4_cross" data-h="교차로">옆으로 지나가는 차의 번짐은 네 조건 모두 남음.</p><p data-v="rv_storm4_follow" data-h="앞차 따라가기">앞차가 가는 도로.</p><p data-v="rv_storm4_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
+<p class="sub s">네 조건을 같은 시각으로 재생. 장면은 아래에서 고름. 작은 화면은 같은 시각의 실제 앞 카메라.</p>
+<div class="cmp all" data-z="1920x720" data-c="기존 STORM|라이다 깊이|속도 학습|라이다 깊이 + 속도 학습"><p data-v="rv_storm4_cross" data-h="교차로">옆으로 지나가는 차의 번짐은 네 조건 모두 남음.</p><p data-v="rv_storm4_follow" data-h="앞차 따라가기">앞차가 가는 도로.</p><p data-v="rv_storm4_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
 </section>
 <section id="reality-af-fixed"><h2>2. 기존 ArtiFixer를 고정하고 개선된 STORM에 적용</h2>
 <p>3개 클립(RTX 5090)에서 두 STORM 모두 0.1초마다 새 지도를 만들고 기존 ArtiFixer를 그대로 적용함. 차 형상 추가 보정 없이 앞 시점의 화질과 튐을 비교함.</p>
@@ -563,14 +570,16 @@ size.observe(stage);
 
 // 본문의 끌어서 비교. 두 줄 격자 영상에서 고른 두 칸만 그린다 (data-z 칸 크기, data-c 칸 이름)
 $$('.cmp').forEach(p=>{
-  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),rows=C.length/2;
+  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),rows=C.length/2,all=p.classList.contains('all');
   const end=(k,h)=>rows>1?`<select data-k="${k}" aria-label="${h} 조건">${C.map((c,i)=>`<option value="${i}"${i==p.dataset[k]?' selected':''}>${c}</option>`).join('')}</select>`:`<span>${C[p.dataset[k]]}</span>`;
   p.style.setProperty('--r',cw/ch);
-  p.insertAdjacentHTML('afterbegin',`<div class="stage"><video muted loop playsinline preload="none"></video><canvas role="img" aria-label="두 조건의 화면 비교"></canvas><div class="grip" role="slider" tabindex="0" aria-label="비교 선 위치" aria-valuemin="0" aria-valuemax="100"></div></div><div class="ends">${end('l','왼쪽')}${end('r','오른쪽')}</div><div class="ctl">${S.length>1?S.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.h}</button>`).join(''):''}<button type="button" data-play>재생</button><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`);
+  const two=a=>`<div class="ends">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
+  p.insertAdjacentHTML('afterbegin',`${all?two(C.slice(0,2)):''}<div class="stage"><video muted loop playsinline preload="none"></video><canvas role="img" aria-label="두 조건의 화면 비교"></canvas><div class="grip" role="slider" tabindex="0" aria-label="비교 선 위치" aria-valuemin="0" aria-valuemax="100"></div></div>${all?two(C.slice(2)):`<div class="ends">${end('l','왼쪽')}${end('r','오른쪽')}</div>`}<div class="ctl">${S.length>1?S.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.h}</button>`).join(''):''}<button type="button" data-play>재생</button><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`);
   const v=p.querySelector('video'),c=p.querySelector('canvas'),x=c.getContext('2d'),st=p.querySelector('.stage'),gr=p.querySelector('.grip'),sk=p.querySelector('input'),pb=p.querySelector('[data-play]'),im=new Image();
   let at=.5,on=!calm,seen=false,id=0;
   const cell=k=>+(p.querySelector(`select[data-k=${k}]`)||{value:p.dataset[k]}).value;
   const draw=()=>{const W=c.width,H=c.height,s=v.readyState>1?v:im,sw=s===v?v.videoWidth:im.naturalWidth,sh=s===v?v.videoHeight:im.naturalHeight;if(!W||!sw)return;
+    if(all){x.drawImage(s,0,0,W,H);return}
     const m=Math.round(at*W),q=sw/1920,part=(n,a,b)=>{if(b>a)x.drawImage(s,(n%2?sw-cw*q:0)+cw*q*a/W,n>1?sh-ch*q:0,cw*q*(b-a)/W,ch*q,a,0,b-a,H)};
     part(cell('l'),0,m);part(cell('r'),m,W)};
   const tick=()=>{draw();if(v.duration&&document.activeElement!==sk)sk.value=v.currentTime/v.duration*1000;id=v.paused?0:requestAnimationFrame(tick)};
@@ -584,7 +593,7 @@ $$('.cmp').forEach(p=>{
   p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===pb){on=v.paused;run()}else pick(+b.dataset.i)});
   sk.addEventListener('input',()=>{if(v.duration)v.currentTime=sk.value/1000*v.duration});sk.addEventListener('change',()=>sk.blur());
   const drag=e=>{const b=st.getBoundingClientRect();cut((e.clientX-b.left)/b.width)};
-  st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);drag(e)});
+  if(!all)st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);drag(e)});
   st.addEventListener('pointermove',e=>{if(st.hasPointerCapture(e.pointerId))drag(e)});
   gr.addEventListener('keydown',e=>{const d={ArrowLeft:-.02,ArrowDown:-.02,ArrowRight:.02,ArrowUp:.02,Home:-1,End:1}[e.key];if(d){e.preventDefault();cut(at+d)}});
   new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);c.width=st.clientWidth*d;c.height=st.clientHeight*d;draw()}).observe(st);
