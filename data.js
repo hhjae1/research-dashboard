@@ -7,7 +7,7 @@ window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 window.NOW = [
   { k: '최근에 끝낸 일', h: 'STORM 네 조건 비교', n: '라이다 깊이와 속도 학습을 함께 적용해 차 위치 오차 14.79 → 5.52 m.' },
   { k: '지금 하는 일', h: '기존 ArtiFixer를 고정하고 적용', n: '차 모형을 보정 전에 넣자 추격 시점 상자 밖 번짐 39.0 → 12.4 %.' },
-  { k: '다음 실험', s: '예정', h: '차 모형 먼저 + 최근 참고 사진', n: '차가 떠난 자리에 남는 차가 더 줄어드는지 확인하고 ArtiFixer 재학습 여부를 결정함.' }
+  { k: '다음 실험', s: '예정', h: '남은 STORM 잔상 제거', n: '차가 떠난 자리에 남는 잔상을 더 줄인 뒤 ArtiFixer 재학습 여부를 결정함.' }
 ];
 
 window.TRACKS = {
