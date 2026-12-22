@@ -200,6 +200,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .cmp:is(.all,.duo) .ends:first-child{margin:0 0 6px}
 .cmp:is(.all,.duo) .ends:not(:first-child){margin-top:6px}
 .mk{max-width:960px;margin-top:22px}
+@media(max-width:600px){.mk .cols{font-size:12.5px!important}}
 .mk .cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:6px;font-size:15px;font-weight:600}
 .cmp>p{margin-top:10px;font-size:15px}
 </style>
@@ -363,9 +364,9 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <tr><th>차에 붙은 잔상 (%), 추격 시점</th><td>39.0</td><td><b>12.4</b></td></tr>
 <tr><th>떠난 자리에 남은 잔상 (%), 앞 시점</th><td>8.59</td><td><b>6.34</b></td></tr>
 </tbody></table></div>
-<figure class="mk"><div class="cols"><span>기존</span><span>차 모형 먼저</span></div><img src="media/rv_mark_attached.jpg" alt="교차로를 지나는 차에서 상자 밖으로 번진 부분을 빨강으로 표시한 두 화면" loading="lazy"><figcaption><b>차에 붙은 잔상.</b> 흰 선 = 실제 차의 상자, 초록 = 상자 안의 차, <b>빨강 = 상자 밖으로 번진 부분</b>. 이 장면은 29.4 → 10.7 %</figcaption></figure>
-<figure class="mk"><div class="cols"><span>기존</span><span>차 모형 먼저</span><span>실제 사진</span></div><img src="media/rv_mark_left.jpg" alt="차가 떠난 빈자리에 차로 그려진 부분을 빨강으로 표시한 두 화면과 실제 사진" loading="lazy"><figcaption><b>떠난 자리에 남은 잔상.</b> 노란 점선 = 전에 차가 있었지만 지금은 빈자리, <b>빨강 = 그 자리에 차로 그려진 부분</b>. 이 장면은 24.1 → 5.3 %</figcaption></figure>
-<p class="sub s" style="margin-top:14px">붙은 잔상은 차로 보이는 화소 중 상자 밖 비율의 중앙값(차 관측 105개, 그중 99개가 교차로 클립). 떠난 자리는 실제 사진과 맞춰 봐야 해서 앞 시점에서 잼. 차 모형 없이 잔상만 줄인 시험에서는 떠난 자리가 3.83 %까지 줄어, 주원인을 STORM 잔상으로 봄. 차 모형을 넣으면 6.34 %로 높은 이유는 아직 모름. 차를 옮길 때는 정답 데이터의 과거 상자를 썼고, 실제 차에서는 인식 모델이 필요함.</p>
+<figure class="mk"><div class="cols"><span>기존</span><span>차 모형 먼저</span></div><img src="media/rv_smear_box.jpg" alt="지나가는 차에 입체 상자를 그리고 상자 밖으로 번진 부분을 빨강으로 표시한 두 화면" loading="lazy"><figcaption><b>차에 붙은 잔상.</b> 흰 상자 = 실제 차의 크기와 위치, 초록 = 상자 안의 차, <b>빨강 = 상자 밖으로 번진 부분</b>. 이 장면은 38.7 → 14.1 %</figcaption></figure>
+<figure class="mk"><div class="cols"><span>0.8초 전 사진</span><span>지금 사진</span><span>기존</span><span>차 모형 먼저</span></div><img src="media/rv_left_spot.jpg" alt="검은 차가 지나간 자리를 네 시점으로 비교한 그림. 기존 화면에만 떠난 차가 다시 그려져 있음" loading="lazy"><figcaption><b>떠난 자리에 남은 잔상.</b> 노란 칸은 모두 같은 자리. 0.8초 전에는 검은 차가 있었고 지금은 비어 있음. 기존 화면에는 <b>떠난 차가 다시 그려짐(빨강)</b>. 이 장면은 30.0 → 0 %이지만, 전체 평균은 8.59 → 6.34 %로 조금만 줄어듦</figcaption></figure>
+<p class="sub s" style="margin-top:14px">붙은 잔상은 차로 보이는 화소 중 상자 밖 비율의 중앙값(차 관측 105개, 그중 99개가 교차로 클립). 떠난 자리는 실제 사진과 맞춰 봐야 해서 앞 시점에서 잼. 차 모형 없이 잔상만 줄인 시험에서는 떠난 자리가 3.83 %까지 줄어, 주원인을 STORM 잔상으로 봄. 차 모형을 넣으면 6.34 %로 높은 이유는 아직 모름. 차 모형이 들어가지 않고 흐린 잔상만 남는 장면도 있음(예: 흰 픽업트럭). 차를 옮길 때는 정답 데이터의 과거 상자를 썼고, 실제 차에서는 인식 모델이 필요함.</p>
 <div class="cmp duo" data-z="960x544" data-c="기존 (개선 STORM, 보정 후)|차 모형 먼저" data-l="0" data-r="1"><p data-v="rv_car_cross" data-h="교차로">흐리게 늘어지던 차들이 차 모양을 유지함. 모형을 쓰므로 색은 실제 차와 다를 수 있음.</p><p data-v="rv_car_follow" data-h="앞차 따라가기">왼쪽의 큰 붉은 덩어리가 작아지고 앞차가 또렷해짐. 맞은편 차 일부는 검게 뭉개짐.</p></div>
 <p style="margin-top:14px"><b>결과:</b> 차에 붙은 잔상은 39.0 → 12.4 %로 크게 줄고, 떠난 자리의 잔상은 8.59 → 6.34 %로 조금 줄어듦.</p>
 </section>
