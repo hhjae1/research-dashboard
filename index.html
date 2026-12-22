@@ -348,22 +348,21 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p class="sub s">굵은 글씨는 보정 후 값이 더 좋은 쪽. 표는 앞 시점, 아래 영상은 추격 시점.</p>
 <h3 style="margin-top:26px">비교 1 — ArtiFixer 보정 전과 후</h3>
 <p>둘 다 개선 STORM. 가운데 선을 끌어 비교.</p>
-<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="2" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">보정 후에는 왼쪽 공사 구간에 실제로 없는 차가 생김.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
+<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="2" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">보정 후에는 왼쪽의 붉은 공사 가림막이 차 모양으로 그려짐.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
 <p style="margin-top:14px"><b>결과:</b> 빈 곳이 채워지고 전체 PSNR이 13.05 → 19.69 dB로 좋아짐. 다만 움직이는 차의 PSNR은 16.69 → 16.10 dB로 떨어짐.</p>
 <h3 style="margin-top:32px">비교 2 — 기존 STORM과 개선 STORM</h3>
 <p>둘 다 ArtiFixer 보정 후. 같은 시각을 나란히 재생.</p>
 <div class="cmp duo" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="1" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">개선 STORM에서 앞차 뒤의 꼬리가 줄어듦.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
 <p style="margin-top:14px"><b>결과:</b> 개선 STORM이 전체 PSNR(18.99 → 19.69 dB)과 움직이는 차 PSNR(15.66 → 16.10 dB) 모두 더 좋음.</p>
 <h3 style="margin-top:32px">비교 3 — 남은 문제인 움직이는 차 번짐</h3>
-<p>추격 시점에서 과거 상자로 차를 옮기고 차 모형을 ArtiFixer 보정 전에 넣어 봄.</p>
+<p>추격 시점에서 과거 상자로 차를 옮기고, 차 모형을 먼저 넣은 뒤 ArtiFixer로 보정함. 차를 먼저 넣고 보정을 마지막에 하는 순서는 Open Reality View와 같음.</p>
 <div class="scroll"><table class="n"><thead><tr><th>추격 시점 지표 ↓</th><th>기존</th><th>차 모형 먼저</th></tr></thead><tbody>
 <tr><th>상자 밖 번짐 (%)</th><td>39.0</td><td><b>12.4</b></td></tr>
-<tr><th>3D 맵이 바뀔 때 차가 튀는 거리 (px)</th><td>3.13</td><td><b>1.91</b></td></tr>
 <tr><th>옛 자리 가짜 차 (%)</th><td>8.59</td><td><b>6.34</b></td></tr>
 </tbody></table></div>
 <p class="sub s">차 관측 105개 중 99개가 교차로 클립 하나에 속함. 다른 장면에서도 같은 결과가 나오는지 확인이 필요함. 차를 옮길 때 정답 데이터의 과거 상자만 사용함. 실제 차에서는 인식 모델이 필요함.</p>
-<div class="cmp duo" data-z="960x544" data-c="차 모형을 보정 뒤에 합성|차 모형을 보정 전에 넣음" data-l="0" data-r="1"><p data-v="rv_storm_chase" data-h="교차로">교차로의 움직이는 차 번짐 비교. 양쪽 모두 과거 상자로 차를 옮기고 ArtiFixer로 보정한 화면.</p></div>
-<p style="margin-top:14px"><b>결과:</b> 차를 옮기고 차 모형을 보정 전에 넣으면 상자 밖 번짐이 39.0 → 12.4 %로 줄어듦(영상 왼쪽 조건은 23.1 %). 옛 자리 가짜 차는 6.34 % 남음.</p>
+<div class="cmp duo" data-z="960x544" data-c="기존 (개선 STORM, 보정 후)|차 모형 먼저" data-l="0" data-r="1"><p data-v="rv_car_cross" data-h="교차로">흐리게 늘어지던 차들이 차 모양을 유지함. 모형을 쓰므로 색은 실제 차와 다를 수 있음.</p><p data-v="rv_car_follow" data-h="앞차 따라가기">왼쪽의 큰 붉은 덩어리가 작아지고 앞차가 또렷해짐. 맞은편 차 일부는 검게 뭉개짐.</p></div>
+<p style="margin-top:14px"><b>결과:</b> 상자 밖 번짐이 39.0 → 12.4 %로 줄어듦. 옛 자리 가짜 차는 8.59 → 6.34 %로 줄었지만 남음.</p>
 </section>
 <section id="reality-retrain"><h2>3. ArtiFixer 재학습 여부<span class="tag">결정 전</span></h2>
 <p>고정 모델로도 차 번짐은 줄었지만 옛 자리에 가짜 차가 남음. 다음에는 차 모형을 보정 전에 넣고 최근 참고 사진도 함께 쓰는 조건을 확인한 뒤 재학습 여부를 결정함.</p>
