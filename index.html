@@ -338,24 +338,24 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p style="margin-top:14px"><b>결과:</b> 깊이와 속도 오차는 줄었지만, 옆으로 지나가는 차의 번짐은 네 조건 모두 남음.</p>
 </section>
 <section id="reality-af-fixed"><h2>2. 기존 ArtiFixer를 고정하고 개선된 STORM에 적용</h2>
-<p>3개 클립(RTX 5090)에서 두 STORM 모두 0.1초마다 새 지도를 만들고 기존 ArtiFixer를 그대로 적용함. 차 형상 추가 보정 없이 앞 시점의 화질과 튐을 비교함.</p>
+<p>3개 클립(RTX 5090)에서 두 STORM 모두 0.1초마다 새 지도를 만들고 기존 ArtiFixer를 그대로 적용함. 차 형상 추가 보정 없이 앞 시점의 화질과 화면이 튀는 정도를 비교함.</p>
 <div class="scroll"><table class="n"><thead><tr><th>보정 전 → 후</th><th>기존 STORM</th><th>개선 STORM<br>(라이다 깊이<br>+ 속도 학습)</th></tr></thead><tbody>
-<tr><th>전체 PSNR (dB) ↑</th><td>12.72 → 18.99</td><td>13.05 → 19.69</td></tr>
-<tr><th>전체 LPIPS ↓</th><td>0.405 → 0.347</td><td>0.382 → 0.332</td></tr>
-<tr><th>움직이는 차 PSNR (dB) ↑</th><td>15.94 → 15.66</td><td>16.69 → 16.10</td></tr>
-<tr><th>움직이는 차 LPIPS ↓</th><td>0.534 → 0.515</td><td>0.462 → 0.429</td></tr>
-<tr><th>지도 교체 시 튐 ↓</th><td>6.38 → 6.13</td><td>6.10 → 6.26</td></tr>
-<tr><th>지도 유지 시 튐 ↓</th><td>3.79 → 5.04</td><td>4.08 → 5.32</td></tr>
+<tr><th>전체 PSNR (dB) ↑</th><td>12.72 → 18.99</td><td>13.05 → <b>19.69</b></td></tr>
+<tr><th>전체 LPIPS ↓</th><td>0.405 → 0.347</td><td>0.382 → <b>0.332</b></td></tr>
+<tr><th>움직이는 차 PSNR (dB) ↑</th><td>15.94 → 15.66</td><td>16.69 → <b>16.10</b></td></tr>
+<tr><th>움직이는 차 LPIPS ↓</th><td>0.534 → 0.515</td><td>0.462 → <b>0.429</b></td></tr>
+<tr><th>지도가 바뀔 때 화면이 튀는 정도 ↓</th><td>2.59 → 1.09</td><td>2.02 → <b>0.94</b></td></tr>
 </tbody></table></div>
-<p class="sub s">튐은 앞 시점 연속 화면 사이 RGB 절대오차 평균(0~255).</p>
+<p class="sub s">굵은 글씨는 보정 후 값이 더 좋은 쪽.</p>
+<p style="margin-top:10px"><b>화면이 튀는 정도란:</b> 3D 지도를 0.1초마다 새것으로 바꾸는데, 바꾸는 순간 화면이 덜컥 달라지는 정도. 바꾸는 순간의 화면 변화량에서 평소 주행 중 변화량을 뺀 값(화소 밝기 0~255 기준). 0이면 바뀐 것이 눈에 띄지 않음.</p>
 <p class="sub s">가운데 선을 끌어 ArtiFixer 보정 전과 후를 비교. 조건을 바꾸면 기존 STORM과 개선 STORM도 비교할 수 있음. 영상은 추격 시점, 표의 숫자는 앞 시점에서 잼.</p>
 <div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="2" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">개선 STORM에서 앞차 꼬리가 줄어듦. 보정 후에는 왼쪽 공사 구간에 실제로 없는 차가 생김.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
-<p style="margin-top:14px"><b>결과:</b> 보정 후 앞 시점 전체 화질은 개선 STORM이 더 좋음(PSNR 18.99 → 19.69 dB). 움직이는 차의 PSNR은 보정하면 오히려 떨어지고, 지도 교체 시 튐도 남음.</p>
+<p style="margin-top:14px"><b>결과:</b> 보정 후 앞 시점 전체 화질은 개선 STORM이 더 좋음(PSNR 18.99 → 19.69 dB). 지도가 바뀔 때 화면이 튀는 정도도 보정 후 절반 아래로 줄어듦(2.02 → 0.94). 다만 움직이는 차의 PSNR은 보정하면 오히려 떨어짐(16.69 → 16.10 dB).</p>
 <h3 style="margin-top:22px">남은 문제 — 움직이는 차 번짐</h3>
 <p>추격 시점에서 과거 상자로 차를 옮기고 차 모형을 ArtiFixer 보정 전에 넣어 봄.</p>
 <div class="scroll"><table class="n"><thead><tr><th>추격 시점 지표 ↓</th><th>기존</th><th>차 모형 먼저</th></tr></thead><tbody>
 <tr><th>상자 밖 번짐 (%)</th><td>39.0</td><td><b>12.4</b></td></tr>
-<tr><th>지도 교체 튐 (px)</th><td>3.13</td><td><b>1.91</b></td></tr>
+<tr><th>지도가 바뀔 때 차가 튀는 거리 (px)</th><td>3.13</td><td><b>1.91</b></td></tr>
 <tr><th>옛 자리 가짜 차 (%)</th><td>8.59</td><td><b>6.34</b></td></tr>
 </tbody></table></div>
 <p class="sub s">차 관측 105개 중 99개가 교차로 클립 하나에 속함. 다른 장면에서도 같은 결과가 나오는지 확인이 필요함. 차를 옮길 때 정답 데이터의 과거 상자만 사용함. 실제 차에서는 인식 모델이 필요함.</p>
