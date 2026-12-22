@@ -188,17 +188,17 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .cmp .stage{aspect-ratio:var(--r)}
 .cmp .ends{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;font-weight:600}
 .cmp .ends>:last-child{text-align:right}
-.cmp select,.cmp button{min-height:40px;padding:6px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.cmp select{padding-right:26px;max-width:50%}
+.cmp button{min-height:40px;padding:6px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .cmp button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cmp .ctl input[type=range]{flex:1 1 140px;accent-color:var(--blue)}
-.cmp.all{max-width:none}
-.cmp.all .stage{cursor:default;touch-action:auto}
-.cmp.all .grip{display:none}
-.cmp.all .ends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cmp.all .ends>:last-child{text-align:left}
-.cmp.all .ends:first-child{margin:0 0 6px}
-.cmp.all .ends:not(:first-child){margin-top:6px}
+.cmp:is(.all,.duo){max-width:none}
+.cmp.duo .stage{background:var(--bg)}
+.cmp:is(.all,.duo) .stage{cursor:default;touch-action:auto}
+.cmp:is(.all,.duo) .grip{display:none}
+.cmp:is(.all,.duo) .ends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp:is(.all,.duo) .ends>:last-child{text-align:left}
+.cmp:is(.all,.duo) .ends:first-child{margin:0 0 6px}
+.cmp:is(.all,.duo) .ends:not(:first-child){margin-top:6px}
 .cmp>p{margin-top:10px;font-size:15px}
 </style>
 </head>
@@ -321,7 +321,7 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p class="sub s">보정 모델 학습은 보류함. 3D 맵(STORM)을 먼저 고치고, 지금의 보정 모델을 그대로 적용해 본 뒤 다시 학습할지 정함.</p></section>
 <section id="reality-storm2"><h2>1. ArtiFixer 없이 STORM 네 조건 비교 (26.12.21)</h2>
 <p>추격 시점에서 화면이 흐려지고 차가 번지는 원인을 깊이와 움직임으로 나눠 고침.</p>
-<ul class="pts"><li><b>라이다 깊이를 쓴 이유:</b> 카메라만으로 추정한 깊이가 틀리면 물체가 엉뚱한 거리에 놓여, 차 뒤에서 볼 때 겹치거나 흩어짐. 라이다로 잰 거리로 바로잡음</li><li><b>속도를 학습한 이유:</b> STORM은 0.5초 간격 사진 4장을 한 지도로 합침. 차 속도가 틀리면 차가 여러 자리에 남아 번짐</li></ul>
+<ul class="pts"><li><b>라이다 깊이를 쓴 이유:</b> 카메라만으로 추정한 깊이가 틀리면 물체가 엉뚱한 거리에 놓여, 차 뒤에서 볼 때 겹치거나 흩어짐. 라이다로 잰 거리로 바로잡음</li><li><b>속도를 학습한 이유:</b> STORM은 0.5초 간격 사진 4장을 한 3D 맵으로 합침. 차 속도가 틀리면 차가 여러 자리에 남아 번짐</li></ul>
 <p style="margin-top:14px">라이다는 추론 때도 깊이를 직접 보정함. 속도 학습(운동 보정)은 정답 상자에서 얻은 속도를 정답으로 STORM을 다시 학습하는 방식임. 이 단계에서는 정답 상자로 차를 직접 옮기지 않음.</p>
 <p class="sub s">24개 클립, 차 지표는 움직이는 차가 있는 19개 클립. 깊이는 절대상대오차 중앙값, 차 속도·위치는 같은 라이다 대응 화소에서 잰 벡터·상자 중심 오차. PSNR은 전체 카메라 기준.</p>
 <div class="scroll"><table class="n"><thead><tr><th>지표</th><th>기존 STORM</th><th>라이다 깊이</th><th>속도 학습</th><th>둘 다</th></tr></thead><tbody>
@@ -338,28 +338,34 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <p style="margin-top:14px"><b>결과:</b> 깊이와 속도 오차는 줄었지만, 옆으로 지나가는 차의 번짐은 네 조건 모두 남음.</p>
 </section>
 <section id="reality-af-fixed"><h2>2. 기존 ArtiFixer를 고정하고 개선된 STORM에 적용</h2>
-<p>3개 클립(RTX 5090)에서 두 STORM 모두 0.1초마다 새 지도를 만들고 기존 ArtiFixer를 그대로 적용함. 차 형상 추가 보정 없이 앞 시점의 화질과 화면이 튀는 정도를 비교함.</p>
+<p>3개 클립(RTX 5090)에서 두 STORM 모두 0.1초마다 새 3D 맵을 만들고 기존 ArtiFixer를 그대로 적용함. 차 형상 추가 보정 없이 앞 시점의 화질과 화면이 튀는 정도를 비교함.</p>
 <div class="scroll"><table class="n"><thead><tr><th>보정 전 → 후</th><th>기존 STORM</th><th>개선 STORM<br>(라이다 깊이<br>+ 속도 학습)</th></tr></thead><tbody>
 <tr><th>전체 PSNR (dB) ↑</th><td>12.72 → 18.99</td><td>13.05 → <b>19.69</b></td></tr>
 <tr><th>전체 LPIPS ↓</th><td>0.405 → 0.347</td><td>0.382 → <b>0.332</b></td></tr>
 <tr><th>움직이는 차 PSNR (dB) ↑</th><td>15.94 → 15.66</td><td>16.69 → <b>16.10</b></td></tr>
 <tr><th>움직이는 차 LPIPS ↓</th><td>0.534 → 0.515</td><td>0.462 → <b>0.429</b></td></tr>
-<tr><th>지도가 바뀔 때 화면이 튀는 정도 ↓</th><td>2.59 → 1.09</td><td>2.02 → <b>0.94</b></td></tr>
+<tr><th>3D 맵이 바뀔 때 화면이 튀는 정도 ↓</th><td>2.59 → 1.09</td><td>2.02 → <b>0.94</b></td></tr>
 </tbody></table></div>
 <p class="sub s">굵은 글씨는 보정 후 값이 더 좋은 쪽.</p>
-<p style="margin-top:10px"><b>화면이 튀는 정도란:</b> 3D 지도를 0.1초마다 새것으로 바꾸는데, 바꾸는 순간 화면이 덜컥 달라지는 정도. 바꾸는 순간의 화면 변화량에서 평소 주행 중 변화량을 뺀 값(화소 밝기 0~255 기준). 0이면 바뀐 것이 눈에 띄지 않음.</p>
-<p class="sub s">가운데 선을 끌어 ArtiFixer 보정 전과 후를 비교. 조건을 바꾸면 기존 STORM과 개선 STORM도 비교할 수 있음. 영상은 추격 시점, 표의 숫자는 앞 시점에서 잼.</p>
-<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="2" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">개선 STORM에서 앞차 꼬리가 줄어듦. 보정 후에는 왼쪽 공사 구간에 실제로 없는 차가 생김.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
-<p style="margin-top:14px"><b>결과:</b> 보정 후 앞 시점 전체 화질은 개선 STORM이 더 좋음(PSNR 18.99 → 19.69 dB). 지도가 바뀔 때 화면이 튀는 정도도 보정 후 절반 아래로 줄어듦(2.02 → 0.94). 다만 움직이는 차의 PSNR은 보정하면 오히려 떨어짐(16.69 → 16.10 dB).</p>
-<h3 style="margin-top:22px">남은 문제 — 움직이는 차 번짐</h3>
+<p style="margin-top:10px"><b>화면이 튀는 정도란:</b> 3D 맵을 0.1초마다 새것으로 바꿀 때 화면이 덜컥 달라지는 정도. 차가 달리면 화면은 평소에도 조금씩 변하므로 그만큼은 뺌. 예) 개선 STORM 보정 후: 맵이 바뀌는 순간의 변화 6.26 − 평소 변화 5.32 = 0.94. 0이면 맵이 바뀐 것이 보이지 않음.</p>
+<p class="sub s">화면 변화는 이어진 두 장의 화소 밝기 차이 평균(0~255). 표는 앞 시점, 아래 영상은 추격 시점.</p>
+<h3 style="margin-top:26px">비교 1 — ArtiFixer 보정 전과 후</h3>
+<p>둘 다 개선 STORM. 가운데 선을 끌어 비교.</p>
+<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="2" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">보정 후에는 왼쪽 공사 구간에 실제로 없는 차가 생김.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
+<p style="margin-top:14px"><b>결과:</b> 빈 곳이 채워지고 전체 PSNR 13.05 → 19.69 dB, 화면이 튀는 정도 2.02 → 0.94로 좋아짐. 다만 움직이는 차의 PSNR은 16.69 → 16.10 dB로 떨어짐.</p>
+<h3 style="margin-top:32px">비교 2 — 기존 STORM과 개선 STORM</h3>
+<p>둘 다 ArtiFixer 보정 후. 같은 시각을 나란히 재생.</p>
+<div class="cmp duo" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|개선 STORM, 보정 전|개선 STORM, 보정 후" data-l="1" data-r="3"><p data-v="rv_af_cross" data-h="교차로">차가 옆으로 지나가는 교차로.</p><p data-v="rv_af_follow" data-h="앞차 따라가기">개선 STORM에서 앞차 뒤의 꼬리가 줄어듦.</p><p data-v="rv_af_static" data-h="정적 도로">움직이는 차가 없는 도로.</p></div>
+<p style="margin-top:14px"><b>결과:</b> 개선 STORM이 전체 PSNR(18.99 → 19.69 dB)과 움직이는 차 PSNR(15.66 → 16.10 dB) 모두 더 좋음.</p>
+<h3 style="margin-top:32px">비교 3 — 남은 문제인 움직이는 차 번짐</h3>
 <p>추격 시점에서 과거 상자로 차를 옮기고 차 모형을 ArtiFixer 보정 전에 넣어 봄.</p>
 <div class="scroll"><table class="n"><thead><tr><th>추격 시점 지표 ↓</th><th>기존</th><th>차 모형 먼저</th></tr></thead><tbody>
 <tr><th>상자 밖 번짐 (%)</th><td>39.0</td><td><b>12.4</b></td></tr>
-<tr><th>지도가 바뀔 때 차가 튀는 거리 (px)</th><td>3.13</td><td><b>1.91</b></td></tr>
+<tr><th>3D 맵이 바뀔 때 차가 튀는 거리 (px)</th><td>3.13</td><td><b>1.91</b></td></tr>
 <tr><th>옛 자리 가짜 차 (%)</th><td>8.59</td><td><b>6.34</b></td></tr>
 </tbody></table></div>
 <p class="sub s">차 관측 105개 중 99개가 교차로 클립 하나에 속함. 다른 장면에서도 같은 결과가 나오는지 확인이 필요함. 차를 옮길 때 정답 데이터의 과거 상자만 사용함. 실제 차에서는 인식 모델이 필요함.</p>
-<div class="cmp" data-z="960x544" data-c="차 모형을 보정 뒤에 합성|차 모형을 보정 전에 넣음" data-l="0" data-r="1"><p data-v="rv_storm_chase" data-h="교차로">교차로의 움직이는 차 번짐 비교. 양쪽 모두 과거 상자로 차를 옮기고 ArtiFixer로 보정한 화면.</p></div>
+<div class="cmp duo" data-z="960x544" data-c="차 모형을 보정 뒤에 합성|차 모형을 보정 전에 넣음" data-l="0" data-r="1"><p data-v="rv_storm_chase" data-h="교차로">교차로의 움직이는 차 번짐 비교. 양쪽 모두 과거 상자로 차를 옮기고 ArtiFixer로 보정한 화면.</p></div>
 <p style="margin-top:14px"><b>결과:</b> 차를 옮기고 차 모형을 보정 전에 넣으면 상자 밖 번짐이 39.0 → 12.4 %로 줄어듦(영상 왼쪽 조건은 23.1 %). 옛 자리 가짜 차는 6.34 % 남음.</p>
 </section>
 <section id="reality-retrain"><h2>3. ArtiFixer 재학습 여부<span class="tag">결정 전</span></h2>
@@ -575,16 +581,17 @@ size.observe(stage);
 
 // 본문의 끌어서 비교. 두 줄 격자 영상에서 고른 두 칸만 그린다 (data-z 칸 크기, data-c 칸 이름)
 $$('.cmp').forEach(p=>{
-  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),rows=C.length/2,all=p.classList.contains('all');
-  const end=(k,h)=>rows>1?`<select data-k="${k}" aria-label="${h} 조건">${C.map((c,i)=>`<option value="${i}"${i==p.dataset[k]?' selected':''}>${c}</option>`).join('')}</select>`:`<span>${C[p.dataset[k]]}</span>`;
-  p.style.setProperty('--r',cw/ch);
+  const S=$$('p[data-v]',p),C=p.dataset.c.split('|'),[cw,ch]=p.dataset.z.split('x').map(Number),all=p.classList.contains('all'),duo=p.classList.contains('duo'),flat=all||duo;
+  const end=k=>`<span>${C[p.dataset[k]]}</span>`;
+  p.style.setProperty('--r',duo?(2*cw+8)/ch:cw/ch);
   const two=a=>`<div class="ends">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
-  p.insertAdjacentHTML('afterbegin',`${all?two(C.slice(0,2)):''}<div class="stage"><video muted loop playsinline preload="none"></video><canvas role="img" aria-label="두 조건의 화면 비교"></canvas><div class="grip" role="slider" tabindex="0" aria-label="비교 선 위치" aria-valuemin="0" aria-valuemax="100"></div></div>${all?two(C.slice(2)):`<div class="ends">${end('l','왼쪽')}${end('r','오른쪽')}</div>`}<div class="ctl">${S.length>1?S.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.h}</button>`).join(''):''}<button type="button" data-play>재생</button><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`);
+  p.insertAdjacentHTML('afterbegin',`${all?two(C.slice(0,2)):duo?two([C[p.dataset.l],C[p.dataset.r]]):''}<div class="stage"><video muted loop playsinline preload="none"></video><canvas role="img" aria-label="두 조건의 화면 비교"></canvas><div class="grip" role="slider" tabindex="0" aria-label="비교 선 위치" aria-valuemin="0" aria-valuemax="100"></div></div>${all?two(C.slice(2)):duo?'':`<div class="ends">${end('l')}${end('r')}</div>`}<div class="ctl">${S.length>1?S.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.h}</button>`).join(''):''}<button type="button" data-play>재생</button><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`);
   const v=p.querySelector('video'),c=p.querySelector('canvas'),x=c.getContext('2d'),st=p.querySelector('.stage'),gr=p.querySelector('.grip'),sk=p.querySelector('input'),pb=p.querySelector('[data-play]'),im=new Image();
   let at=.5,on=!calm,seen=false,id=0;
-  const cell=k=>+(p.querySelector(`select[data-k=${k}]`)||{value:p.dataset[k]}).value;
+  const cell=k=>+p.dataset[k];
   const draw=()=>{const W=c.width,H=c.height,s=v.readyState>1?v:im,sw=s===v?v.videoWidth:im.naturalWidth,sh=s===v?v.videoHeight:im.naturalHeight;if(!W||!sw)return;
     if(all){x.drawImage(s,0,0,W,H);return}
+    if(duo){const z=sw/1920,w=W*cw/(2*cw+8);x.clearRect(0,0,W,H);[cell('l'),cell('r')].forEach((n,i)=>x.drawImage(s,n%2?sw-cw*z:0,n>1?sh-ch*z:0,cw*z,ch*z,i?W-w:0,0,w,H));return}
     const m=Math.round(at*W),q=sw/1920,part=(n,a,b)=>{if(b>a)x.drawImage(s,(n%2?sw-cw*q:0)+cw*q*a/W,n>1?sh-ch*q:0,cw*q*(b-a)/W,ch*q,a,0,b-a,H)};
     part(cell('l'),0,m);part(cell('r'),m,W)};
   const tick=()=>{draw();if(v.duration&&document.activeElement!==sk)sk.value=v.currentTime/v.duration*1000;id=v.paused?0:requestAnimationFrame(tick)};
@@ -594,11 +601,10 @@ $$('.cmp').forEach(p=>{
   im.onload=draw;
   v.addEventListener('play',()=>{pb.textContent='멈춤';if(!id)tick()});v.addEventListener('pause',()=>{pb.textContent='재생'});
   ['seeked','loadeddata'].forEach(e=>v.addEventListener(e,draw));
-  $$('select',p).forEach(e=>e.addEventListener('change',draw));
   p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===pb){on=v.paused;run()}else pick(+b.dataset.i)});
   sk.addEventListener('input',()=>{if(v.duration)v.currentTime=sk.value/1000*v.duration});sk.addEventListener('change',()=>sk.blur());
   const drag=e=>{const b=st.getBoundingClientRect();cut((e.clientX-b.left)/b.width)};
-  if(!all)st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);drag(e)});
+  if(!flat)st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);drag(e)});
   st.addEventListener('pointermove',e=>{if(st.hasPointerCapture(e.pointerId))drag(e)});
   gr.addEventListener('keydown',e=>{const d={ArrowLeft:-.02,ArrowDown:-.02,ArrowRight:.02,ArrowUp:.02,Home:-1,End:1}[e.key];if(d){e.preventDefault();cut(at+d)}});
   new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);c.width=st.clientWidth*d;c.height=st.clientHeight*d;draw()}).observe(st);
