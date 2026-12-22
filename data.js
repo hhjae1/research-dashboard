@@ -1,13 +1,13 @@
 // 대시보드 기록. 새 작업이 생기면 RECORDS 맨 위에 한 줄 더하고 UPDATED·NOW 를 고친다.
 // NOW 의 s 는 카드 라벨 옆 상태 배지(예: 계획됨)
 // d 날짜 / t 주제(reality·alpamayo·safety·control·drone) / h 제목 / n 한두 문장 결과 / f GitHub 보고서 파일 이름(없으면 생략)
-window.UPDATED = '2026-12-20';
+window.UPDATED = '2026-12-22';
 window.REPO = 'https://github.com/hhjae1/Genesis_AI-REPORT/blob/main/';
 
 window.NOW = [
-  { k: '최근에 끝낸 일', h: 'teacher 학습 데이터 구성 다시 설계', n: 'Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계함.' },
-  { k: '지금 하는 일', s: '준비 중', h: 'STORM에 라이다 입력과 물체 속도 학습을 넣어 다시 학습', n: '라이다만, 속도만, 둘 다, 둘 다에 라이다 줄이기를 더한 네 가지를 같은 조건으로 학습해 깊이 문제와 움직임 문제를 나눠 봅니다. 보정 모델 없이 STORM 렌더끼리 비교합니다.' },
-  { k: '다음 실험', s: '보류', h: 'semantic map을 별도 토큰으로 넣어 다시 학습', n: 'STORM을 먼저 고치고, 기존 보정 모델을 그대로 적용해 본 뒤 다시 학습할지 정합니다.' }
+  { k: '최근에 끝낸 일', h: 'STORM 네 조건 비교', n: '라이다 깊이와 속도 학습을 함께 적용해 차 위치 오차 14.79 → 5.52 m.' },
+  { k: '지금 하는 일', h: '기존 ArtiFixer를 고정하고 적용', n: '차 모형을 보정 전에 넣자 추격 시점 상자 밖 번짐 39.0 → 12.4 %.' },
+  { k: '다음 실험', s: '예정', h: '차 모형 먼저 + 최근 참고 사진', n: '옛 자리 가짜 차가 남는지 확인하고 ArtiFixer 재학습 여부를 결정함.' }
 ];
 
 window.TRACKS = {
@@ -19,6 +19,8 @@ window.TRACKS = {
 };
 
 window.RECORDS = [
+  { d: '2026-12-21', t: 'reality', h: 'ArtiFixer 없이 STORM 네 조건 비교', n: '라이다는 깊이 오차를, 속도 학습은 속도 오차를 줄임. 차 위치 오차는 둘 다 넣었을 때 가장 작음.' },
+  { d: '2026-12-21', t: 'reality', h: '고정한 ArtiFixer 적용과 차 번짐', n: '과거 상자로 차를 옮기고 차 모형을 보정 전에 넣어 상자 밖 번짐 39.0 → 12.4 %. 옛 자리 가짜 차는 남음.' },
   { d: '2026-12-20', t: 'reality', h: 'STORM 라이다 입력과 물체 속도 학습', n: 'ArtiFixer로 보정하기 전 3D 맵을 먼저 정확하게 만들어 고칠 부분을 줄임.', f: '' },
   { d: '2026-12-19', t: 'reality', h: 'teacher 학습 데이터 구성 다시 설계', n: 'Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계', f: '' },
   { d: '2026-12-15', t: 'reality', h: 'semantic map을 별도 토큰으로 넣는 구조로 변경', n: 'V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로', f: '' },
