@@ -153,6 +153,9 @@ footer p+p{margin-top:6px}
 nav .gh{margin-left:auto}
 .aff{display:block;margin-bottom:8px;font-size:14px;font-weight:700;letter-spacing:.08em;opacity:.85}
 .rvl{display:none;color:#fff;font-size:15px;font-weight:600}
+#goal{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 75%;background:#0d0f12}
+@media(max-width:640px){#goal{aspect-ratio:16/9}}
+section #player .ctl input{accent-color:var(--blue)}
 .lite .rvl{display:inline}
 .lite .full{display:none}
 @media(min-width:641px){.lite .stage{aspect-ratio:10/3}}
@@ -188,8 +191,8 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .cmp .stage{aspect-ratio:var(--r)}
 .cmp .ends{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;font-weight:600}
 .cmp .ends>:last-child{text-align:right}
-.cmp button{min-height:40px;padding:6px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.cmp button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cmp button,section #player button{min-height:40px;padding:6px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.cmp button[aria-pressed=true],section #player button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cmp .ctl input[type=range]{flex:1 1 140px;accent-color:var(--blue)}
 .cmp:is(.all,.duo){max-width:none}
 .cmp.duo .stage{background:var(--bg)}
@@ -215,9 +218,8 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <div class="head"><div><span class="aff">DIGLAB</span><h1>허재원 연구 현황</h1></div><p>자율주행 모델 Alpamayo를 시뮬레이터에서 시험하고, 그 모델이 본 장면을 차 밖 시점 화면으로 다시 생성하는 연구.</p></div>
 <div data-slot="player"><div id="player">
 <div class="stage" id="stage"><video id="vid" muted loop playsinline preload="auto"></video><canvas id="cv" role="img" aria-label="차 뒤에서 본 가상 카메라 화면 비교"></canvas><div class="grip" id="grip" role="slider" tabindex="0" aria-label="비교 선 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
-<div class="ctl full"><select id="left" aria-label="왼쪽 화면"></select><select id="right" class="r" aria-label="오른쪽 화면"></select></div>
-<div class="ctl"><div class="seg full" id="scenes"></div><button id="play" type="button">재생</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><label><input id="pip" type="checkbox" checked>실제 앞 카메라</label><a class="rvl" href="#reality">다른 디코더·야간·시점 변환 비교는 Reality View에서 보기&nbsp;→</a></div>
-<p class="note">보정 전 = 3D 디코더 지도를 그대로 렌더한 화면, 보정 후 = ArtiFixer가 빈 곳을 채운 화면. STORM·DrivingForward는 3D 디코더 이름, 흰 차는 합성한 3D 모델.</p>
+<div class="ctl"><div class="seg full" id="scenes"></div><button id="play" type="button">재생</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><label><input id="pip" type="checkbox" checked>실제 앞 카메라</label><a class="rvl" href="#reality/storm">야간·시점 변환 화면은 Reality View에서 보기&nbsp;→</a></div>
+<p class="note">왼쪽 = STORM이 만든 3D 맵을 그대로 렌더한 화면, 오른쪽 = ArtiFixer가 빈 곳을 채운 화면. 흰 차는 합성한 3D 모델.</p>
 </div></div>
 </div></div>
 <div class="w">
@@ -235,7 +237,9 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 </main>
 
 <main data-view="reality" hidden>
-<div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p>차에 달린 카메라 6대 영상만으로 차 밖에서 본 화면을 생성함. 가운데 선을 끌어 비교.</p></div><div data-slot="player"></div></div></div>
+<div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p><b>목표 화면.</b> 차에 달린 센서로 이런 차 밖 시점 화면을 실시간으로 만드는 것이 목표.</p></div>
+<video id="goal" src="media/rv_orv_demo.mp4" poster="media/rv_orv_demo.jpg" controls muted loop playsinline preload="metadata" aria-label="목표로 삼은 추격 화면"></video>
+<p class="note">우리 모델의 결과가 아니라, 공개된 Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV)에 적용해 미리 만든 영상. 카메라 6대·라이다·정답 상자를 씀. 청록색 선은 Alpamayo가 계획한 경로.</p></div></div>
 <div class="w">
 <div class="toc" role="navigation" aria-label="Reality View 목차"><a href="#reality/arch">구조</a><a href="#reality/probe">latent 3D 검증</a><a href="#reality/pipe">파이프라인</a><a href="#reality/storm">STORM 비교</a><a href="#reality/latent">latent 효과</a><a href="#reality/limits">한계와 다음 실험</a><a href="#reality/storm2">STORM 4조건</a><a href="#reality/af-fixed">ArtiFixer 고정</a><a href="#reality/retrain">재학습 여부</a><a href="#reality/log">기록</a></div>
 <section id="reality-arch"><h2>Tesla Reality View 같은 화면을 공개 모델로 재현</h2>
@@ -276,7 +280,10 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 <tr><th>입력</th><td>카메라 6대, 한 시각</td><td>카메라 5대, 4시각</td></tr>
 <tr><th>화면을 덮은 정도 (0~1)</th><td>0.55~0.75</td><td><b>0.87~0.98</b></td></tr>
 <tr><th>latent</th><td>포함</td><td>없음</td></tr>
-</tbody></table></div></section>
+</tbody></table></div>
+<h3 style="margin-top:32px">STORM 보정 전과 후</h3>
+<p>가운데 선을 끌어 비교.</p>
+<div data-slot="player" style="margin-top:14px"></div></section>
 <section id="reality-latent"><h2>latent를 넣으면 먼 차의 위치가 더 정확함</h2>
 <p>같은 디코더를 latent 유무만 바꿔 학습하고 처음 보는 221개 클립에서 비교함. 20~50 m 차량 위치 오차 35 % 감소.</p>
 <div class="g2 pair"><figure data-v="rv_latent_no"><figcaption><b>latent 없음</b></figcaption></figure><figure data-v="rv_latent_yes"><figcaption><b>latent 있음</b></figcaption></figure></div>
@@ -371,10 +378,6 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 </section>
 <section id="reality-retrain"><h2>3. ArtiFixer 재학습 여부<span class="tag">결정 전</span></h2>
 <p>고정 모델로도 차의 잔상은 줄었지만 남아 있고, 주원인은 ArtiFixer보다 STORM에 있음. 남은 STORM 잔상을 먼저 없앤 뒤 재학습 여부를 결정함.</p>
-</section>
-<section id="reality-orv"><h2>참고 — Open Reality View 재현</h2>
-<p>Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV) 클립에 적용한 결과.</p>
-<figure data-v="rv_orv_demo" style="max-width:720px"><figcaption>원본 주행 기록을 따라 만든 추격 화면과 Alpamayo 계획 경로.</figcaption></figure>
 </section>
 <section id="reality-log"><h2>Reality View 기록</h2><div data-rec="reality"><!--pre:rec-reality--><div class="rec"><time datetime="2026-12-21">26.12.21</time><div class="b"><h3>ArtiFixer 없이 STORM 네 조건 비교</h3><p>라이다는 깊이 오차를, 속도 학습은 속도 오차를 줄임. 차 위치 오차는 둘 다 넣었을 때 가장 작음.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-21">26.12.21</time><div class="b"><h3>고정한 ArtiFixer 적용과 차 번짐</h3><p>과거 상자로 차를 옮기고 차 모형을 보정 전에 넣어 상자 밖 번짐 39.0 → 12.4&nbsp;%. 차가 떠난 자리에 차가 조금 남음.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-20">26.12.20</time><div class="b"><h3>STORM 라이다 입력과 물체 속도 학습</h3><p>ArtiFixer로 보정하기 전 3D 맵을 먼저 정확하게 만들어 고칠 부분을 줄임.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-19">26.12.19</time><div class="b"><h3>teacher 학습 데이터 구성 다시 설계</h3><p>Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-15">26.12.15</time><div class="b"><h3>semantic map을 별도 토큰으로 넣는 구조로 변경</h3><p>V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><a class="more" href="#log/reality">Reality View 기록 전체 18건 보기&nbsp;→</a><!--/pre:rec-reality--></div></section>
 </div></main>
@@ -545,30 +548,29 @@ $('#tl').innerHTML=Object.entries(T).reverse().map(([k,t])=>{const s=X(day(t.s))
   return `<a href="#${esc(k)}" class="${t.e?'':'live'}"><span><strong>${esc(t.h)}</strong><small>${span(t)}</small></span><span class="lane" style="--x:${s}%">${t.e?'':'<em>진행 중</em>'}<i style="left:${s}%;width:${Math.max(e-s,1)}%"></i>${R.filter(r=>r.t===k).map(r=>`<u style="left:${X(day(r.d))}%"></u>`).join('')}</span></a>`}).join('')+`<div class="axis">${ax}</div>`;
 
 // 비교 영상. 격자 영상 한 개에서 칸을 잘라 그려 두 화면의 시각이 항상 같다
-const CELL={st0:['STORM, 보정 전',0,324],st1:['STORM, 보정 후',864,324],df0:['DrivingForward, 보정 전',0,0],df1:['DrivingForward, 보정 후',864,0]};
+const CELL={st0:[0,324],st1:[864,324]};
 const SCENE={rv_day_chase:'낮 추격',rv_day_view:'낮 시점 변환',rv_night_view:'밤 시점 변환'};
-const vid=$('#vid'),cv=$('#cv'),g=cv.getContext('2d'),stage=$('#stage'),grip=$('#grip'),L=$('#left'),Rt=$('#right'),seek=$('#seek'),pip=$('#pip'),img=new Image();
-let split=.5,scene='',want=!calm,raf=0;
-L.innerHTML=Rt.innerHTML=Object.entries(CELL).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('');
-L.value='st0';Rt.value='st1';
+const vid=$('#vid'),cv=$('#cv'),g=cv.getContext('2d'),stage=$('#stage'),grip=$('#grip'),seek=$('#seek'),pip=$('#pip'),img=new Image();
+let split=.5,scene='',want=!calm,raf=0,seen=false;
 $('#scenes').innerHTML=Object.entries(SCENE).map(([k,h])=>`<button type="button" data-s="${k}">${h}</button>`).join('');
 const paint=()=>{
   const W=cv.width,H=cv.height,src=vid.readyState>1?vid:img,sw=src===vid?vid.videoWidth:img.naturalWidth;
   if(!W||!sw)return;
   const k=sw/2304,a=W/H,w=Math.min(862,322*a),h=w/a,x=Math.round(split*W);
-  const part=(key,x0,x1)=>{if(x1<=x0)return;const c=CELL[key];g.drawImage(src,(c[1]+1+(862-w)/2+w*x0/W)*k,(c[2]+1+(322-h))*k,w*(x1-x0)/W*k,h*k,x0,0,x1-x0,H)};
-  part(L.value,0,x);part(Rt.value,x,W);
+  const part=(key,x0,x1)=>{if(x1<=x0)return;const c=CELL[key];g.drawImage(src,(c[0]+1+(862-w)/2+w*x0/W)*k,(c[1]+1+(322-h))*k,w*(x1-x0)/W*k,h*k,x0,0,x1-x0,H)};
+  part('st0',0,x);part('st1',x,W);
   if(pip.checked){const pw=W*(a<2?.34:.2),ph=pw*9/16,m=W*.012;g.drawImage(src,1729*k,k,574*k,322*k,W-pw-m,m,pw,ph);g.strokeStyle='#fff';g.lineWidth=Math.max(1,W/700);g.strokeRect(W-pw-m,m,pw,ph)}
 };
 const loop=()=>{paint();if(vid.duration&&document.activeElement!==seek)seek.value=vid.currentTime/vid.duration*1000;raf=vid.paused?0:requestAnimationFrame(loop)};
-const go=()=>{if(want)vid.play().catch(()=>{})};
+const go=()=>{if(want&&seen)vid.play().catch(()=>{})};
 const setSplit=v=>{split=Math.min(1,Math.max(0,v));grip.style.left=split*100+'%';grip.setAttribute('aria-valuenow',Math.round(split*100));paint()};
 const load=s=>{scene=s;img.src=`media/${s}.jpg`;vid.src=`media/${s}.mp4`;seek.value=0;$$('#scenes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));go()};
 img.onload=paint;
 vid.addEventListener('play',()=>{$('#play').textContent='멈춤';if(!raf)loop()});
 vid.addEventListener('pause',()=>{$('#play').textContent='재생'});
 ['seeked','loadeddata'].forEach(e=>vid.addEventListener(e,paint));
-[L,Rt,pip].forEach(e=>e.addEventListener('change',paint));
+pip.addEventListener('change',paint);
+new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;seen?go():vid.pause()}).observe(stage);
 $('#play').addEventListener('click',()=>{want=vid.paused;want?go():vid.pause()});
 $('#scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(b.dataset.s)});
 seek.addEventListener('input',()=>{if(vid.duration)vid.currentTime=seek.value/1000*vid.duration});
@@ -638,9 +640,10 @@ const show=()=>{
     $('#player').classList.toggle('lite',name==='home');
     if(slot){
       if(!slot.contains($('#player')))slot.append($('#player'));
-      if(name==='home'){L.value='st0';Rt.value='st1';if(scene==='rv_day_chase'){paint();go()}else load('rv_day_chase')}
+      if(name==='home'){if(scene==='rv_day_chase'){paint();go()}else load('rv_day_chase')}
       else scene?go():load('rv_day_chase');
     }else vid.pause();
+    const goal=$('#goal');name==='reality'&&!calm?goal.play().catch(()=>{}):goal.pause();
     edge();
   }
   if(name==='log'){pick=T[sub]?sub:'';log()}
