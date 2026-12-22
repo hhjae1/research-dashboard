@@ -153,8 +153,6 @@ footer p+p{margin-top:6px}
 nav .gh{margin-left:auto}
 .aff{display:block;margin-bottom:8px;font-size:14px;font-weight:700;letter-spacing:.08em;opacity:.85}
 .rvl{display:none;color:#fff;font-size:15px;font-weight:600}
-#goal{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 75%;background:#0d0f12}
-@media(max-width:640px){#goal{aspect-ratio:16/9}}
 section #player .ctl input{accent-color:var(--blue)}
 .lite .rvl{display:inline}
 .lite .full{display:none}
@@ -194,6 +192,11 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 .cmp button,section #player button{min-height:40px;padding:6px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .cmp button[aria-pressed=true],section #player button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cmp .ctl input[type=range]{flex:1 1 140px;accent-color:var(--blue)}
+.band .cmp{max-width:none;margin-top:0}
+.band .cmp button{background:transparent;color:#fff;border-color:#ffffff99}
+.band .cmp button[aria-pressed=true]{background:#fff;color:#0a4fb0;border-color:#fff}
+.band .cmp .ctl input[type=range]{accent-color:#fff}
+.band .cmp>p{display:none}
 .cmp:is(.all,.duo){max-width:none}
 .cmp.duo .stage{background:var(--bg)}
 .cmp:is(.all,.duo) .stage{cursor:default;touch-action:auto}
@@ -237,12 +240,11 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 </main>
 
 <main data-view="reality" hidden>
-<div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p><b>목표 화면.</b> 차에 달린 센서로 이런 차 밖 시점 화면을 실시간으로 만드는 것이 목표.</p></div>
-<video id="goal" src="media/rv_orv_demo.mp4" poster="media/rv_orv_demo.jpg" controls muted loop playsinline preload="metadata" aria-label="목표로 삼은 추격 화면"></video>
-<p class="note"><b>단, 아직 실시간이 아님.</b> 19.8초 영상을 만드는 데 744초 걸림(약 38배, RTX 5070 Ti). 3D 맵을 만들고 렌더하는 데만 391초라, 마지막 보정을 빼도 실시간보다 약 20배 느림.<br><b>맵도 카메라만으로 만든 것이 아님.</b> 라이다 점을 계속 쌓고, 정답 상자로 움직이는 차를 나눠 만듦.</p>
-<p class="note" style="opacity:.85">우리 모델의 결과가 아니라 공개된 Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV)에 적용한 영상. 청록색 선은 Alpamayo가 계획한 경로.</p></div></div>
+<div class="band"><div class="w"><div class="top" style="margin-bottom:20px"><h1>Reality View</h1><p>차에 달린 카메라 영상과 라이다 깊이로 차 밖에서 본 화면을 생성함. 가운데 선을 끌어 비교.</p></div>
+<div class="cmp" data-z="956x542" data-c="기존 STORM, 보정 전|기존 STORM, 보정 후|보정 전|보정 후" data-l="2" data-r="3"><p data-v="rv_af_static" data-h="정적 도로"></p><p data-v="rv_af_cross" data-h="교차로"></p></div>
+<p class="note">보정 전 = 개선한 STORM이 만든 3D 맵을 그대로 렌더한 화면, 보정 후 = ArtiFixer가 빈 곳을 채운 화면. 흰 차는 합성한 3D 모델, 작은 화면은 같은 시각의 실제 앞 카메라.</p></div></div>
 <div class="w">
-<div class="toc" role="navigation" aria-label="Reality View 목차"><a href="#reality/arch">구조</a><a href="#reality/probe">latent 3D 검증</a><a href="#reality/pipe">파이프라인</a><a href="#reality/storm">STORM 비교</a><a href="#reality/latent">latent 효과</a><a href="#reality/limits">한계와 다음 실험</a><a href="#reality/storm2">STORM 4조건</a><a href="#reality/af-fixed">ArtiFixer 고정</a><a href="#reality/retrain">재학습 여부</a><a href="#reality/log">기록</a></div>
+<div class="toc" role="navigation" aria-label="Reality View 목차"><a href="#reality/arch">구조</a><a href="#reality/probe">latent 3D 검증</a><a href="#reality/pipe">파이프라인</a><a href="#reality/storm">STORM 비교</a><a href="#reality/latent">latent 효과</a><a href="#reality/limits">한계와 다음 실험</a><a href="#reality/storm2">STORM 4조건</a><a href="#reality/af-fixed">ArtiFixer 고정</a><a href="#reality/retrain">재학습 여부</a><a href="#reality/orv">목표 화면</a><a href="#reality/log">기록</a></div>
 <section id="reality-arch"><h2>Tesla Reality View 같은 화면을 공개 모델로 재현</h2>
 <p>Alpamayo 2 Edge의 latent(모델이 화면을 보고 만든 내부 표현) 하나를 주행·화면·지도에 함께 씀. 화면과 지도가 차가 실제로 인식한 정보를 그대로 반영함. (<a href="https://www.notateslaapp.com/news/5068">Tesla Reality View 설명</a>)</p>
 <div class="flow">
@@ -379,6 +381,12 @@ figure.zm:hover::after,figure.zm:focus-within::after{opacity:1}
 </section>
 <section id="reality-retrain"><h2>3. ArtiFixer 재학습 여부<span class="tag">결정 전</span></h2>
 <p>고정 모델로도 차의 잔상은 줄었지만 남아 있고, 주원인은 ArtiFixer보다 STORM에 있음. 남은 STORM 잔상을 먼저 없앤 뒤 재학습 여부를 결정함.</p>
+</section>
+<section id="reality-orv"><h2>참고 — 목표로 삼는 화면</h2>
+<p>공개된 Open Reality View(비상업 라이선스)를 공개 주행 데이터(PhysicalAI-AV)에 적용한 영상. 우리 모델의 결과가 아님.</p>
+<figure data-v="rv_orv_demo" style="max-width:960px"><figcaption>청록색 선은 Alpamayo가 계획한 경로.</figcaption></figure>
+<p style="margin-top:14px"><b>단, 아직 실시간이 아님.</b> 19.8초 영상을 만드는 데 744초 걸림(약 38배, RTX 5070 Ti). 3D 맵을 만들고 렌더하는 데만 391초라, 마지막 보정을 빼도 실시간보다 약 20배 느림.</p>
+<p><b>맵도 카메라만으로 만든 것이 아님.</b> 라이다 점을 계속 쌓고, 정답 상자로 움직이는 차를 나눠 만듦.</p>
 </section>
 <section id="reality-log"><h2>Reality View 기록</h2><div data-rec="reality"><!--pre:rec-reality--><div class="rec"><time datetime="2026-12-21">26.12.21</time><div class="b"><h3>ArtiFixer 없이 STORM 네 조건 비교</h3><p>라이다는 깊이 오차를, 속도 학습은 속도 오차를 줄임. 차 위치 오차는 둘 다 넣었을 때 가장 작음.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-21">26.12.21</time><div class="b"><h3>고정한 ArtiFixer 적용과 차 번짐</h3><p>과거 상자로 차를 옮기고 차 모형을 보정 전에 넣어 상자 밖 번짐 39.0 → 12.4&nbsp;%. 차가 떠난 자리에 차가 조금 남음.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-20">26.12.20</time><div class="b"><h3>STORM 라이다 입력과 물체 속도 학습</h3><p>ArtiFixer로 보정하기 전 3D 맵을 먼저 정확하게 만들어 고칠 부분을 줄임.</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-19">26.12.19</time><div class="b"><h3>teacher 학습 데이터 구성 다시 설계</h3><p>Alpamayo 데이터를 ArtiFixer 방식에 맞춰 다시 설계</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><div class="rec"><time datetime="2026-12-15">26.12.15</time><div class="b"><h3>semantic map을 별도 토큰으로 넣는 구조로 변경</h3><p>V-Tokens에 그대로 더하면 참고 사진 토큰이 오염되는 문제 → T·V-Tokens와 나란히 별도 토큰으로</p></div><div class="t"><span>Reality View</span><em class="in">내부 기록</em></div></div><a class="more" href="#log/reality">Reality View 기록 전체 18건 보기&nbsp;→</a><!--/pre:rec-reality--></div></section>
 </div></main>
@@ -644,7 +652,6 @@ const show=()=>{
       if(name==='home'){if(scene==='rv_day_chase'){paint();go()}else load('rv_day_chase')}
       else scene?go():load('rv_day_chase');
     }else vid.pause();
-    const goal=$('#goal');name==='reality'&&!calm?goal.play().catch(()=>{}):goal.pause();
     edge();
   }
   if(name==='log'){pick=T[sub]?sub:'';log()}
